@@ -1,3 +1,45 @@
+# GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.14 DESIGN-ONLY
+
+**Datum:** 28.11.2026. **Sadašnja poslednja stvarno deployovana i proverena verzija: v1.1.13.**
+
+## Potvrđeno u stvarnom Render/MCP okruženju
+
+- Render `/healthz`: `status=ok`, `version=1.1.13`, `mode=DEMO_ONLY`; demo `garmin_oauth=NOT_CONNECTED` nije definitivna tvrdnja o privatnoj korisničkoj vezi.
+- Render `/garmin/ingress/sender-trust`: `version=1.1.13`, `mode=GARMIN_SENDER_TRUST_EVIDENCE_READ_ONLY`, `read_only=true`, `production_readiness=BLOCKED`, `sender_authentication_verified=false`.
+- Nakon korisnikovog Refresh tools, autentifikovani 17. GarminAI MCP `get_garmin_sender_trust_audit` stvarno je pozvan read-only i vratio `status=REVIEW_REQUIRED`, `attention=OFFICIAL_GARMIN_SENDER_SPEC_REQUIRED`, `subject_scoped=true`, `operator_synthetic_test_flags_disabled=true`.
+- MCP potvrdio `garmin_push_enabled=false`, `real_garmin_activities_used=false`, `ai_data_sharing_enabled=false`, `automatic_retry_enabled=false`, `private_live_beta_authorized=false`.
+- Šest sender/evidence kapija nedokazano. Produkciona spremnost **BLOCKED** — to je ispravan bezbednosni rezultat, ne neuspeh instalacije.
+
+## v1.1.14 — samo dokumentaciona etapa, NE IMPLEMENTIRANO / NE DEPLOYOVANO
+
+Pripremljen je diferencijalni ZIP sa četiri **isključivo Markdown** fajla, bez promene aplikacije:
+
+- `V1114_START_HERE_SR.md`
+- `public/docs/V1114_SENDER_TRUST_EVIDENCE_PLAN_SR.md`
+- `public/docs/V1114_SENDER_TRUST_TEST_MATRIX_SR.md`
+- `public/docs/PROJECT_CONTINUITY_SR.md` (ovaj dosije)
+
+Plan: iz realnog izvora projektovati minimalni, read-only evidence contract, gde dokumentovano ≠ autentifikovano ≠ produkciono odobreno. Ne koristiti IP/HTTP headers/OAuth/sintetičke tokene kao samostalnu autentifikaciju Garmin pošiljaoca. Pripremiti adversarial testove. Ovaj paket **nije** kandidovan za deploy.
+
+**Blokada za izradu implementacionog v1.1.14 ZIP-a:** U ovom razgovoru nije dostupan kompletan aktuelni izvor privatnog GitHub repozitorijuma `zbedic-tron/garminai`. Potrebno je bezbedno povezivanje GitHub-a ili korisnikova bezbedna kopija relevantnog izvora. Zvanični partnerski mehanizam Garmin sender autentifikacije takođe je još `NOT_ESTABLISHED`. Ne prenositi poverljive dokumente/tajne.
+
+## Stroga trajna pravila
+
+0 € dodatnih troškova. Kodni delta ZIP <100 fajlova. Bez stvarnog Garmin push-a, live POST rute, Cloudflare/Neon/Render env promene, tajni, AI deljenja, stvarnih aktivnosti, automatskog retry-a i bez podizanja statusa iz `BLOCKED` dok svi uslovi nisu zvanično ispunjeni. Ne ponavljati uspešne sintetičke migracije ili OAuth povezivanje.
+
+## Sledeći konkretni korak
+
+1. Pristupiti realnom izvornom stablu i postojećim testovima; ne izmišljati lokacije novih modula.
+2. Proveriti partnersku Garmin specifikaciju na ovlašćen način i zabeležiti samo bezbedan dokazni status.
+3. Napraviti i lokalno testirati pravi **v1.1.14 kodni** delta ZIP; zadržati `BLOCKED` i read-only.
+4. Tek po odobrenju GitHub commit → Render deploy → Refresh tools → read-only MCP test; izvestiti stvarne rezultate.
+
+---
+
+# ISTORIJSKI KANONSKI DOSIJE DO v1.1.13
+
+Ispod je zadržan kompletan priloženi dosije. Naslovni v1.1.14 deo ima prednost za tekući status; prethodne tvrdnje „v1.1.13 nije deployovan” su istorijske i prevaziđene.
+
 # GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.13
 
 **Datum:** 28.11.2026. **Poslednji potvrđeni cloud/MCP rezultat je v1.1.12 — `SYNTHETIC_BASELINE_VERIFIED`, `attention=NONE`, `production_readiness=BLOCKED`.** v1.1.13 je pripremljen i lokalno testiran, **nije deployovan** niti je pozvan novi alat.
