@@ -1,3 +1,14 @@
+# GarminAI Public v1.1.13 — Sender Trust Evidence Audit (READ ONLY)
+
+**Najnovija pripremljena verzija (lokalno, još nije deployovana): v1.1.13.**
+
+- Samo konfiguracioni `GET /garmin/ingress/sender-trust` i privatni 17. MCP alat `get_garmin_sender_trust_audit`.
+- Testovi odbijanja falsifikovanih IP/proxy/autorizacionih zaglavlja. **Ne implementira** autentifikaciju Garmin pošiljaoca niti otvara produkcioni push.
+- Garmin push i AI deljenje ostaju isključeni; sva četiri live bloka ostaju `BLOCKED`.
+- Za detalje i bezbednosne kriterijume videti `docs/V1113_SENDER_TRUST_AUDIT_SR.md` i `docs/PROJECT_CONTINUITY_SR.md`.
+
+---
+
 ## v1.1.11 — Synthetic Delivery Monitor (pripremljeno, još nije deployovano)
 
 Jedna nova HMAC-pseudonimizovana fiktivna isporuka po verifikovanom nalogu u POSTOJEĆOJ Cloudflare D1 bazi. Novi `lab_monitor_v1111` i `lab_monitor_history_v1111` beleže do četiri atomski ograničena claim pokušaja i najviše deset unapred dozvoljenih zapisa o simuliranim isporukama. Privatni MCP alati su `get_synthetic_delivery_monitor` (read-only) i `run_synthetic_delivery_monitor_scenario` (samo uz `RUN_SYNTHETIC_MONITOR_V1111` i `GARMINAI_EDGE_MONITOR_STAGING_ENABLED=1`). Cloudflare Worker nikad ne šalje ništa ka Neonu, a stvarni Garmin push ostaje 503.

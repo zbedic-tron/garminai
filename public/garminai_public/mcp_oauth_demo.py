@@ -201,3 +201,15 @@ def get_synthetic_operational_readiness(ctx: Context) -> dict:
     """
     from .garmin_operational_readiness_v1112 import operational_from_context
     return operational_from_context(ctx)
+
+
+@staging_mcp.tool()
+def get_garmin_sender_trust_audit(ctx: Context) -> dict:
+    """READ ONLY v1.1.13 sender-trust gaps and fail-closed operator checklist.
+
+    Authenticated caller, but the user's Garmin OAuth linkage is NOT proof of
+    webhook sender identity. Never reads real activities, accepts pushes,
+    signs requests, stores data, or enables live endpoints. No secret/IP leaks.
+    """
+    from .garmin_sender_trust_v1113 import sender_trust_from_context
+    return sender_trust_from_context(ctx)

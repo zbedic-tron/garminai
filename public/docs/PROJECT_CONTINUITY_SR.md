@@ -1,3 +1,39 @@
+# GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.13
+
+**Datum:** 28.11.2026. **Poslednji potvrđeni cloud/MCP rezultat je v1.1.12 — `SYNTHETIC_BASELINE_VERIFIED`, `attention=NONE`, `production_readiness=BLOCKED`.** v1.1.13 je pripremljen i lokalno testiran, **nije deployovan** niti je pozvan novi alat.
+
+## Sadašnje potvrđeno stanje
+
+- v1.1.7 stvarni sintetički Cloudflare D1 -> Neon + ACK `PASS`.
+- v1.1.8 četiri sintetička recovery scenarija `PASS`, v1.1.9 read-only observability `PASS`.
+- v1.1.10 nezavisni Neon RLS read-only: `VERIFIED_ACKED`, `neon_independently_queried=true` za v1.1.8 fikcioni događaj.
+- v1.1.11 četiri sintetička monitor scenarija `PASS`, `ACKED_SYNTHETIC`, tri claim pokušaja, istorija neuspeha, svi flagovi potom vraćeni na 0.
+- **v1.1.12 potvrđeno na Renderu i GarminAI MCP**: `/healthz` v1.1.12, public operational route `BLOCKED`, 16. alat `get_synthetic_operational_readiness` vratio `status=OK`, `operational_state=SYNTHETIC_BASELINE_VERIFIED`, `attention=NONE`, `previous_recovery_fixture_integrity=VERIFIED_ACKED`, `previous_recovery_neon_independently_queried=true`, `monitor_fixture_d1_delivery=ACKED_SYNTHETIC`, `monitor_d1_claim_attempts=3`, `operator_synthetic_test_flags_disabled=true`. Dva fikciona događaja su **različita**, monitor v1.1.11 nije nezavisno Neon-auditovan.
+- Privatna beta i produkcija nisu odobrene. Autentifikacija Garmin pošiljaoca, Render Free cold-start/deadline, potvrda trajnog live webhook prijema, Garmin ugovor i AI deljenje — sve nerešeno.
+
+## v1.1.13 — lokalno spremno, nije deployovano
+
+**Garmin Sender Trust & Ingress Security Audit.** Novi 17. MCP `get_garmin_sender_trust_audit` (read-only; zahteva verifikovani Neon/OAuth principal) i javna konfiguraciona ruta `GET /garmin/ingress/sender-trust` (bez privatnih podataka). `healthz` i naslovna verzija 1.1.13. Formalizovano je šest provera dokaza bez tvrdnje o stvarnom Garmin potpisu. `offline_source_claim_probe` tretira spoofed proxy i HTTP zaglavlja i testni socket-CIDR match kao **nedovoljan** dokaz; uvek `BLOCKED`. Nema nove Garmin push POST rute, novih migracija, Cloudflare deploya, secrets, background taskova ili AI deljenja.
+
+**Lokalni testovi:** 324 Python PASS + 152 podtesta; 59 Node Edge PASS; 63 Node browser/OAuth PASS. Svi testovi sadrže samo fikcione podatke. Lokalni `mcp` runtime nije podignut; nema realnog v1.1.13 Render/MCP rezultata.
+
+## Sledeći korak za korisnika
+
+1. ZIP `GarminAI-Public-v1.1.13-Sender-Trust-Ingress-Audit-Delta.zip`, ispod 100 fajlova. Upload izmenjenih `public/` fajlova u isti GitHub repo `zbedic-tron/garminai`, pod istim putanjama, Commit. **Ne menjati Cloudflare/Neon niti Render env.**
+2. Proveriti `/healthz` na `1.1.13` i `/garmin/ingress/sender-trust` na `production_readiness=BLOCKED`, `sender_authentication_verified=false`.
+3. `Refresh tools`, očekuje se 17 alata. Pozvati isključivo `get_garmin_sender_trust_audit` read-only; proveriti `REVIEW_REQUIRED` i `OFFICIAL_GARMIN_SENDER_SPEC_REQUIRED`.
+4. Tek zatim, zasebno, utvrditi stvarni Garmin partnerski webhook auth i odgovarajući model pouzdane Cloudflare mreže. Bez dokumentovanog protokola i odobrenog ugovora **ne aktivirati** Garmin Endpoint Configuration.
+
+## Nepregovariva pravila
+
+**0 € dodatnih troškova**, bez upgrade-a ili kartice bez odobrenja. **Ne čitati, ingestovati ili deliti stvarne Garmin aktivnosti.** Ne uključivati live push, real webhook, automatski retry, testne flagove ili AI deljenje. Ne objavljivati Garmin privatne CIDR-ove, tokene ili ugovor u GitHub-u. Uvek završiti diferencijalnim ZIP-om sa manje od 100 fajlova i ovim ažuriranim dosijeom.
+
+**Detalji nove verzije:** `docs/V1113_SENDER_TRUST_AUDIT_SR.md`. **Starije informacije ispod su istorija i mogu sadržati stare statusne datume.**
+
+---
+
+# ISTORIJSKI DOSIJE DO v1.1.12 (ZA REFERENCU; STATUSI MOGU BITI PREVAZIĐENI)
+
 # GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.12
 
 **Datum:** 28. novembar 2026. **Poslednja stvarno potvrđena cloud etapa: v1.1.11 — PASS.** **v1.1.12 je lokalno kompletiran i testiran, NIJE deployovan niti pozivan kroz stvarni MCP** u trenutku pakovanja. Čitati ovaj prvi deo; stari istorijski dosije ispod sadrži ranije datume i tadašnje statuse koji više nisu aktuelni.
