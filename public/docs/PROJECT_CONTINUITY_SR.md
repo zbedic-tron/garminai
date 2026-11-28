@@ -1,3 +1,54 @@
+# GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.15 (KOD NA PREGLEDNOJ GRANI, NIJE DEPLOYOVAN)
+
+**28.11.2026** — Poslednja cloud/MCP potvrđena verzija je **v1.1.14**, u read-only obimu. Produkcioni Garmin prijem `BLOCKED`. v1.1.15 nije potvrđen na Renderu ili MCP-u.
+
+## Novi v1.1.15 Offline Durable ACK Preconditions Lab
+
+- `garmin_ack_lab_v1115.py`: 14 determinističkih sintetičkih scenarija sa izolovanim MockD1 skladištem, sha256 digestom i logičkim cutoff-om od 12 izmišljenih tick-ova. To nije zvaničan Garmin rok niti realan DB durability test.
+- Sintetički testovi proveravaju pozitivni ACK kandidat SAMO posle mock commit + odgovarajućeg readbacka + ispunjenog logičkog cutoff-a; idempotentnost; konflikt digesta; odsustvo sender/owner/payload preduslova; rollback; commit failure; readback fail; simulated timeout pre i posle commita.
+- Javna GET ruta `/garmin/ingress/ack-lab` i 19. autentifikovani MCP `get_synthetic_ack_preconditions_lab` izračunavaju samo in-memory rezultat, bez upisa ili mreže. Sedam Garmin push POST ruta ostaju blokirane (503).
+- Nema novih Neona, Cloudflare, D1 migracija ili deploya, tajni, env promena, stvarnih Garmin aktivnosti, AI deljenja ili auto retry-ja.
+- Svih šest Garmin sender evidence kapija ostaje `PENDING`. Nikakav laboratorijski PASS ne dozvoljava stvarni Garmin push.
+
+## Kriterijumi verifikacije
+
+GitHub Actions full Python + Edge + OAuth testovi moraju biti PASS pre spajanja. Nakon odobrenog merge-a: Render `/healthz` 1.1.15, `/garmin/ingress/ack-lab` `LAB_PASS`, 14/14; potom ChatGPT Refresh tools i 19. MCP read-only poziv. Cloud status ostaje `BLOCKED`.
+
+**Stalna pravila:** 0 EUR novih troškova, diferencijalni ZIP <100 fajlova, bez real Garmin push/aktivnosti i AI deljenja.
+
+---
+
+## Istorijski dosije v1.1.14 i ranije (statusi unutar njega su istorijski)
+
+# GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.14 (CLOUD + MCP POTVRĐENO)
+
+**28.11.2026 — Poslednja cloud/MCP potvrđena verzija: v1.1.14, samo u READ-ONLY obimu.** Produkcioni Garmin prijem: `BLOCKED`. Svi prethodni istorijski statusi ispod važe samo za vreme kada su pisani.
+
+## Potvrđeno v1.1.14
+
+- GitHub PR #1 spojen u `main`, squash commit `489c4f58249fe65e5bcc8d933aab5456cedd5d7f`, sa novom HTTP rutom `GET /garmin/ingress/sender-evidence` i 18. privatnim MCP alatom `get_garmin_sender_evidence_contract`.
+- GitHub Actions CI run `46141726718`: **347 Python PASS + 160 podtestova PASS + 48 Edge/Node PASS + 63 OAuth/browser PASS** (dva non-blocking dependency deprecation upozorenja); offline/sintetički.
+- Korisnik je dostavio screenshotove: `GET /healthz` v1.1.14, `status=ok`, `mode=DEMO_ONLY`; `GET /garmin/ingress/sender-evidence` v1.1.14, `read_only=true`, `status=REVIEW_REQUIRED`, `production_readiness=BLOCKED`.
+- Korisnik je u **drugom ChatGPT razgovoru** pozvao 18. MCP `get_garmin_sender_evidence_contract`; dostavljeni rezultat potvrđuje verziju v1.1.14, `REVIEW_REQUIRED`, `OFFICIAL_GARMIN_SENDER_SPEC_REQUIRED`, šest `PENDING` dokaznih kapija, `subject_scoped=true` i MCP autentifikaciju. Ova sesija nije nezavisno ponovila taj novi MCP poziv.
+- Zaštite: `garmin_push_enabled=false`, `private_live_beta_authorized=false`, `real_garmin_activities_used=false`, `ai_data_sharing_enabled=false`, `automatic_retry_enabled=false`, `operator_synthetic_test_flags_disabled=true`, `cloudflare_worker_scope=SYNTHETIC_ONLY`.
+- Ovaj v1.1.14 MCP audit **nije nezavisno ponovo čitao Neon** i nije inicirao nikakav upis, live webhook, ili realne Garmin aktivnosti.
+
+## Šest dokaznih kapija — 0/6, sve PENDING
+
+`GARMIN_PUSH_PARTNER_AUTH_MECHANISM_DOCUMENTED`, `TRUSTED_EDGE_CLIENT_ORIGIN_VALIDATED`, `GARMIN_SENDER_AUTHENTICATED_END_TO_END`, `DURABLE_LIVE_ACK_DEADLINE_TESTED`, `GARMIN_USER_OWNERSHIP_AND_CONSENT_BOUND`, `GARMIN_CONTRACT_AI_SHARING_REVIEW_COMPLETED`.
+
+Aktivni produkcioni blokatori: nepoznata Garmin sender autentifikacija, Render Free cold-start/deadline, nedokazan javni durable ACK tok, Garmin ugovorna ograničenja za AI i deljenje sa trećim stranama. Nema uključivanja Garmin Endpoint Configuration bez zvanične partnerske specifikacije i posebnog odobrenja.
+
+## v1.1.15 — predlog sledeće iteracije (NIJE IMPLEMENTIRANO)
+
+`OFFLINE_DURABLE_ACK_PRECONDITIONS_LAB`: sintetički testovi odbijanja ACK-a bez potvrđenog storage commita/readback, zaštite od duplikata i konfliktnih digesta, rollback-a i modeliranih kašnjenja. Ne tvrdimo da sintetički timing rešava stvarni SLA ili da poznajemo Garmin webhook auth protokol. Bez novih migracija, Cloudflare deploya, env promena ili live Garmin POST-a. Detalji: `public/docs/V1115_ACK_OFFLINE_PLAN_SR.md`.
+
+**Nepregovariva pravila:** 0 € dodatnih troškova, diferencijalni ZIP <100 fajlova, bez stvarnih Garmin aktivnosti, automatskog retry-ja, live push-a, AI deljenja, tajni ili promene Cloudflare/Neon infrastrukture bez dogovora.
+
+---
+
+## Istorijski dosije (statusi ispod su prevaziđeni)
+
 # GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.14 (KOD PRIPREMLJEN, NIJE DEPLOYOVAN)
 
 **Datum:** 28.11.2026. Poslednja stvarno potvrđena cloud/MCP verzija **v1.1.13**. Lokalna nadogradnja v1.1.14 je **predlog kodnog delta paketa sa bezbednim builderom**; nema potvrde stvarnog Render/MCP v1.1.14 testa.
