@@ -1,3 +1,27 @@
+# GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.15 (RENDER + MCP READ-ONLY POTVRĐENO)
+
+**Datum: 28.11.2026.** Poslednja potvrđena cloud/MCP verzija: **v1.1.15**, u ograničenom offline/read-only opsegu. Realni Garmin webhook i dalje je **BLOCKED**. Istorijski statusi ispod ovog poglavlja više nisu aktuelni.
+
+## Potvrda v1.1.15
+
+- GitHub PR #2 spojen u `main`, commit `a7da28c29f06f5bb328681b1b543f64b248abb3e`; novi `GET /garmin/ingress/ack-lab` i 19. MCP `get_synthetic_ack_preconditions_lab`.
+- GitHub Actions run `46142726368`: **368 Python PASS + 210 Python podtestova PASS + 48 Node/Edge PASS + 63 OAuth/browser PASS** (689 ukupno).
+- Korisnik je dostavio slike stvarnih Render GET odgovora: `/healthz` pokazuje `status=ok`, `version=1.1.15`, `mode=DEMO_ONLY`; `/garmin/ingress/ack-lab` pokazuje `version=1.1.15`, `mode=OFFLINE_DURABLE_ACK_PRECONDITIONS_LAB`, `status=LAB_PASS`, `synthetic_scenarios=14`, `synthetic_scenarios_passed=14`, `read_only=true`.
+- Nakon korisnikovog `Refresh tools`, **direktno iz ovog razgovora** pozvan je autentifikovani 19. MCP `get_synthetic_ack_preconditions_lab`: `version=1.1.15`, `status=LAB_PASS`, 14/14, `subject_scoped=true`, `authenticated_mcp=true`. Ovaj poziv nije nezavisno čitao Neon.
+- U svim laboratorijskim scenarijima `production_ack_authorized=false`. Zamišljeni cutoff od 12 logičkih tick-ova **nije Garmin-ov zvanični ACK rok**.
+- Očekivane zaštite: `production_readiness=BLOCKED`, `private_live_beta_authorized=false`, `live_garmin_push_enabled=false`, `real_garmin_activities_used=false`, `ai_data_sharing_enabled=false`, `automatic_retry_enabled=false`, šest Garmin sender evidence kapija 0/6.
+- **Nije obavljeno:** novi Neon/D1 upis, nezavisna Neon verifikacija za v1.1.15, stvarni Garmin sender authentication ili live ACK/SLA test, Cloudflare deployment, migracija ili uključivanje produkcije.
+
+## Dalje
+
+Za dalji razvoj potreban je dokaz o zvaničnom Garmin partnerskom mehanizmu autentifikacije pošiljaoca i pouzdanom edge poreklu, uz zasebno rešavanje Render Free cold-start/deadline i uslova korišćenja/AI deljenja. Mogući v1.1.16 korak: sintetički threat-model za trusted ingress i negativni testovi spoofing-a; sam po sebi ne verifikuje Garmin potpis niti otvara live prijem. Nema promene bilo čega bez odobrenog plana.
+
+**Stalna ograničenja:** 0 EUR dodatnih troškova, diferencijalni ZIP <100 fajlova, bez realnih Garmin aktivnosti, live push-a, AI deljenja, automatskog retry-ja, tajni, migracija ili cloud konfiguracionih promena bez posebnog dogovora.
+
+---
+
+## Istorijski dosije do v1.1.15 (stara poglavlja čitati kao hronologiju)
+
 # GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.15 (KOD NA PREGLEDNOJ GRANI, NIJE DEPLOYOVAN)
 
 **28.11.2026** — Poslednja cloud/MCP potvrđena verzija je **v1.1.14**, u read-only obimu. Produkcioni Garmin prijem `BLOCKED`. v1.1.15 nije potvrđen na Renderu ili MCP-u.
