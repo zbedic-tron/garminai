@@ -1,3 +1,28 @@
+# GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.17 (KOD NA PREGLEDNOJ GRANI)
+
+**Datum:** 28.11.2026. **Poslednja stvarno potvrđena cloud/MCP verzija: v1.1.16**, isključivo u read-only sintetičkom opsegu. **v1.1.17 još NIJE cloud/MCP potvrđen.** Produkcioni Garmin prijem ostaje `BLOCKED`.
+
+## v1.1.17 — Production Push Lockdown Guard (safety-in-depth)
+
+- Novi `public/garminai_public/garmin_production_lock_v1117.py`: nezavisni **ASGI middleware** blokira POST, PUT, PATCH i DELETE na kanonskom `/garmin/push` i `/garmin/push/*` pre izvršavanja čak i budućih pogrešno dodatih handlera. Ne čita body, proxy zaglavlja, IP, tokene ili env.
+- Postojećih sedam `/garmin/push/*` POST ruta i dalje eksplicitno poziva `garmin_push_disabled` i vraća HTTP 503. Middleware je druga, nezavisna linija zaštite; CI testovi simuliraju pogrešno dodat handler i proveravaju da se ne izvrši.
+- Nova GET `/garmin/ingress/production-lock` i 21. MCP `get_garmin_production_lockdown` proveravaju **samo metadata tekućeg ASGI procesa**: da je middleware instaliran, svih sedam ruta istih, bez neočekivanih push ruta, bez promenjenih metoda ili handlera.
+- Očekivani read-only status `LOCKED_ROUTE_SNAPSHOT` nije dokaz o stvarnoj mrežnoj topologiji, reverse proxy konfiguraciji ili Garmin autentifikaciji. Kod promene ruta ili uklanjanja middleware-a prijavljuje `ROUTE_DRIFT_REVIEW_REQUIRED`; `production_readiness=BLOCKED` je bezuslovan.
+- Nije uveden autentični Garmin sender verifier, live webhook, database write, Cloudflare deployment, novi secret, env flag, automatski retry, real activity ingest ili AI deljenje. **Nijedna od šest Garmin sender evidence kapija nije potvrđena (0/6).**
+
+## Uslovi za završetak
+
+1. Pun offline CI Python, Node Edge i OAuth/browser PASS na preglednoj grani.
+2. Kontrolisani merge u `main`; Render `/healthz` v1.1.17, GET `/garmin/ingress/production-lock` `LOCKED_ROUTE_SNAPSHOT`, `asgi_lockdown_middleware_installed=true`, `existing_push_routes_unchanged=true`, `production_readiness=BLOCKED`.
+3. ChatGPT GarminAI MCP Refresh tools: očekuje se **21** alat; novi `get_garmin_production_lockdown` read-only i subjektno ograničen; ne raditi upise niti stvarni Garmin push.
+4. Garmin partnerska sender-auth specifikacija i pravo deljenja Garmin podataka sa AI/trećim stranama ostaju van domašaja ovog testa. Ne uključivati Garmin Endpoint Configuration.
+
+**Pravila:** 0 EUR dodatnih troškova; GitHub diff <100 fajlova; bez promene Neona, Cloudflare-a, Garmin konfiguracije i Render env bez izričitog odobrenja.
+
+---
+
+## Istorijski dosije do v1.1.16 (starije statusne oznake su istorija)
+
 # GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.16 (CLOUD + MCP READ-ONLY POTVRĐENO)
 
 **28.11.2026.** Poslednja potvrđena cloud/MCP verzija: **v1.1.16** (samo sintetički/read-only opseg). Produkcioni Garmin prijem ostaje `BLOCKED`. Sve istorijske oznake „nije deployovano“ u prethodnim poglavljima predstavljaju tadašnje stanje i više nisu aktuelne.

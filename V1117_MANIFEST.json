@@ -1,0 +1,31 @@
+{
+  "project": "GarminAI Public",
+  "version": "1.1.17",
+  "date": "2026-11-28",
+  "status": "REVIEW_BRANCH_NOT_YET_CLOUD_VERIFIED",
+  "last_confirmed_cloud_mcp_version": "1.1.16",
+  "feature": "INDEPENDENT_ASGI_PUSH_LOCKDOWN_GUARD",
+  "new_mcp_tool": "get_garmin_production_lockdown",
+  "expected_mcp_tool_count": 21,
+  "new_public_read_only_route": "GET /garmin/ingress/production-lock",
+  "new_offline_test_methods": 21,
+  "expected_push_routes": 7,
+  "guard_unsafe_methods": [
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE"
+  ],
+  "canonical_block_prefix": "/garmin/push",
+  "live_garmin_push_enabled": false,
+  "ai_data_sharing_enabled": false,
+  "automatic_retry_enabled": false,
+  "real_activities_used": false,
+  "production_readiness": "BLOCKED",
+  "sender_evidence_gates_verified": 0,
+  "official_sender_auth_verified": false,
+  "new_neon_migration": false,
+  "new_cloudflare_deploy": false,
+  "new_render_env_change": false,
+  "additional_cost_eur": 0
+}
