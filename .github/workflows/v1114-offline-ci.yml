@@ -1,0 +1,42 @@
+name: GarminAI v1.1.14 offline regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - '.github/workflows/v1114-offline-ci.yml'
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing Python dependencies
+        working-directory: public
+        run: python -m pip install --disable-pip-version-check -r requirements.txt pytest
+      - name: Full Python pytest regression (offline fixtures only)
+        working-directory: public
+        env:
+          GARMINAI_DB_CHECK_ON_START: '0'
+          GARMINAI_NEON_AUTH_CHECK_ON_START: '0'
+        run: python -m pytest -q tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Edge JavaScript synthetic tests
+        working-directory: public/edge_lab_v116
+        run: node --test test_worker.mjs test_bridge_v117.mjs test_recovery_v118.mjs test_monitor_v1111.mjs
+      - name: OAuth browser-only simulations
+        working-directory: public
+        run: |
+          node tests/js/test_login_flow.cjs tests/js/google_login_v0843.js
+          node tests/js/test_oauth_e2e_v087.cjs tests/js/oauth_e2e_v087.js
+          node tests/js/test_oauth_ui_v086.cjs tests/js/oauth_ui_v086.js
+          node tests/js/test_chatgpt_oauth_v090.cjs tests/js/oauth_ui_v086.js
