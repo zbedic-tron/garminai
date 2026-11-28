@@ -1,3 +1,28 @@
+# GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.16 (KOD NA PREGLEDNOJ GRANI)
+
+**28.11.2026.** Poslednja stvarno potvrđena cloud/MCP verzija: **v1.1.15** (read-only, 14/14 sintetičkih ACK testova). **v1.1.16 još nije deployovan niti potvrđen stvarnim MCP pozivom.** Produkcioni Garmin push ostaje `BLOCKED`.
+
+## v1.1.16 — Offline Trusted Ingress Threat Model
+
+- Novi modul `garmin_ingress_threat_model_v1116.py` poziva raniji v1.1.13 `offline_source_claim_probe` za **24 fiksne, sintetičke ASGI probe**. Ne obrađuje stvarne zahteve, zaglavlja, socket, Garmin API, realne aktivnosti ili partnersku dokumentaciju.
+- Testovi uključuju lažne `X-Forwarded-For`, `CF-Connecting-IP`, `Forwarded`, `X-Real-IP`, `True-Client-IP`, mixed-case/multihop/CRLF tvrdnje, neispravan socket peer, lažni signature, OAuth tvrdnju, izmišljeni trusted-edge claim, replay/method override i origin bypass. Ni testni CIDR match nije autentifikacija.
+- Nova javna read-only ruta GET `/garmin/ingress/threat-model` ne prikazuje IP adrese niti vrednosti zaglavlja. Novi 20. privatni MCP `get_synthetic_ingress_threat_model` zahteva postojeći verifikovani principal.
+- Očekivani rezultat sintetičke laboratorije: `LAB_PASS` 24/24 za uspešno **odbijanje** lažnih tvrdnji; `trusted_edge_client_origin_verified=false`, `official_garmin_sender_mechanism_verified=false`, `garmin_sender_evidence_gates_verified=0/6`, `production_readiness=BLOCKED`.
+- Svi prethodni `garmin/push/*` POST handleri i dalje odbijaju prijem sa HTTP 503. Nema novih Neon/D1 migracija, Cloudflare deploya, podešavanja okruženja, AI deljenja, realnih Garmin podataka ili automatskog retry-ja.
+
+## Kriterijumi za potvrdu
+
+1. Puna GitHub Actions Python/Edge/OAuth regresija mora biti PASS pre merge-a.
+2. Nakon odobrenog merge-a potvrditi `/healthz` na v1.1.16, GET `/garmin/ingress/threat-model` sa `LAB_PASS` 24/24 i `production_readiness=BLOCKED`.
+3. GarminAI MCP Refresh Tools: očekivati 20 alata. Pozvati `get_synthetic_ingress_threat_model` isključivo read-only; tražiti `authenticated_mcp=true`, `subject_scoped=true`, 24/24 i `BLOCKED`.
+4. Zvanična Garmin sender autentifikacija, validated trusted edge, trajni live ACK/rok i ugovorne saglasnosti ostaju posebni nerešeni uslovi.
+
+**Stalna pravila:** 0 EUR dodatnih troškova; diferencijalni ZIP <100 fajlova; bez real Garmin push-a, stvarnih aktivnosti, automatskog retry-ja, AI deljenja, tajni i migracija.
+
+---
+
+## Istorijski dosije do v1.1.15 (statusi ispod su hronološki)
+
 # GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.15 (RENDER + MCP READ-ONLY POTVRĐENO)
 
 **Datum: 28.11.2026.** Poslednja potvrđena cloud/MCP verzija: **v1.1.15**, u ograničenom offline/read-only opsegu. Realni Garmin webhook i dalje je **BLOCKED**. Istorijski statusi ispod ovog poglavlja više nisu aktuelni.
