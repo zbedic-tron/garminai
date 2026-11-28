@@ -1,9 +1,10 @@
-"""GarminAI Public v1.1.16: Garmin OAuth link and offline push rehearsal (fail closed), Neon MCP demo unchanged."""
+"""GarminAI Public v1.1.17: Garmin OAuth link and offline push rehearsal (fail closed), Neon MCP demo unchanged."""
 import os
 from contextlib import asynccontextmanager, AsyncExitStack
 from starlette.applications import Starlette
 from starlette.responses import JSONResponse
 from starlette.routing import Route, Mount
+from starlette.middleware import Middleware
 from mcp.server.transport_security import TransportSecuritySettings
 
 from .server import mcp
@@ -33,6 +34,7 @@ from .garmin_sender_trust_v1113 import public_sender_trust
 from .garmin_sender_evidence_v1114 import public_sender_evidence
 from .garmin_ack_lab_v1115 import public_ack_lab
 from .garmin_ingress_threat_model_v1116 import public_threat_model
+from .garmin_production_lock_v1117 import GarminPushLockdown, public_lockdown_status
 from .garmin_link_v101 import configuration as garmin_link_configuration, start_page as garmin_connect_page, authorize as garmin_connect_authorize, callback as garmin_link_callback
 
 hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
@@ -67,10 +69,10 @@ staging_mcp_asgi = staging_mcp.streamable_http_app()
 oauth_staging_gateway = StagingOAuthGate(staging_mcp_asgi)
 
 async def health(_request):
-    return JSONResponse({"status":"ok", "version":"1.1.16", "mode":"DEMO_ONLY", "garmin_oauth":"NOT_CONNECTED", "auth":"DEMO_BEARER_GATE"})
+    return JSONResponse({"status":"ok", "version":"1.1.17", "mode":"DEMO_ONLY", "garmin_oauth":"NOT_CONNECTED", "auth":"DEMO_BEARER_GATE"})
 
 async def index(_request):
-    return JSONResponse({"project":"GarminAI Public", "version":"1.1.16", "mode":"DEMO_ONLY", "message":"Only fictional activity data. MCP endpoint: /mcp"})
+    return JSONResponse({"project":"GarminAI Public", "version":"1.1.17", "mode":"DEMO_ONLY", "message":"Only fictional activity data. MCP endpoint: /mcp"})
 
 async def integration_readiness(_request):
     # Only configuration booleans; never values. Not an invitation to connect Garmin yet.
@@ -98,11 +100,11 @@ async def lifespan(_app):
         await stack.enter_async_context(staging_mcp.session_manager.run())
         yield
 
-app = Starlette(routes=[Route("/", index), Route("/healthz", health), Route("/integration/readiness", integration_readiness), Route("/auth/development-status", oauth_development_status), Route("/auth/oauth-ui/status", ui_status), Route("/auth/login", login_page), Route("/auth/staging/google", staging_login), Route("/auth/staging/google.js", staging_js), Route("/auth/consent", consent_page), Route("/auth/oauth-ui.js", ui_js), Route("/garmin/oauth/callback", garmin_callback_disabled), Route("/garmin/oauth/connect", garmin_connect_page), Route("/garmin/oauth/authorize", garmin_connect_authorize, methods=["POST"]), Route("/garmin/integration/status", garmin_integration_status), Route("/garmin/ingress/readiness", public_readiness), Route("/garmin/ingress/edge-lab", public_edge_lab_status), Route("/garmin/ingress/edge-to-neon", public_bridge_status), Route("/garmin/ingress/delivery-recovery", public_recovery_status), Route("/garmin/ingress/delivery-observability", public_observability_status), Route("/garmin/ingress/delivery-integrity", public_integrity_config_status), Route("/garmin/ingress/delivery-monitor", public_monitor_status), Route("/garmin/ingress/operational-readiness", public_operational_readiness), Route("/garmin/ingress/sender-trust", public_sender_trust), Route("/garmin/ingress/sender-evidence", public_sender_evidence), Route("/garmin/ingress/ack-lab", public_ack_lab), Route("/garmin/ingress/threat-model", public_threat_model),
+app = Starlette(routes=[Route("/", index), Route("/healthz", health), Route("/integration/readiness", integration_readiness), Route("/auth/development-status", oauth_development_status), Route("/auth/oauth-ui/status", ui_status), Route("/auth/login", login_page), Route("/auth/staging/google", staging_login), Route("/auth/staging/google.js", staging_js), Route("/auth/consent", consent_page), Route("/auth/oauth-ui.js", ui_js), Route("/garmin/oauth/callback", garmin_callback_disabled), Route("/garmin/oauth/connect", garmin_connect_page), Route("/garmin/oauth/authorize", garmin_connect_authorize, methods=["POST"]), Route("/garmin/integration/status", garmin_integration_status), Route("/garmin/ingress/readiness", public_readiness), Route("/garmin/ingress/edge-lab", public_edge_lab_status), Route("/garmin/ingress/edge-to-neon", public_bridge_status), Route("/garmin/ingress/delivery-recovery", public_recovery_status), Route("/garmin/ingress/delivery-observability", public_observability_status), Route("/garmin/ingress/delivery-integrity", public_integrity_config_status), Route("/garmin/ingress/delivery-monitor", public_monitor_status), Route("/garmin/ingress/operational-readiness", public_operational_readiness), Route("/garmin/ingress/sender-trust", public_sender_trust), Route("/garmin/ingress/sender-evidence", public_sender_evidence), Route("/garmin/ingress/ack-lab", public_ack_lab), Route("/garmin/ingress/threat-model", public_threat_model), Route("/garmin/ingress/production-lock", public_lockdown_status),
     Route("/garmin/push/activities", garmin_push_disabled, methods=["POST"]),
     Route("/garmin/push/activity-details", garmin_push_disabled, methods=["POST"]),
     Route("/garmin/push/activity-files", garmin_push_disabled, methods=["POST"]),
     Route("/garmin/push/manually-updated", garmin_push_disabled, methods=["POST"]),
     Route("/garmin/push/moveiq", garmin_push_disabled, methods=["POST"]),
     Route("/garmin/push/deregistrations", garmin_push_disabled, methods=["POST"]),
-    Route("/garmin/push/permissions-change", garmin_push_disabled, methods=["POST"]), Route("/auth/mcp-oauth/status", oauth_staging_status), Route("/auth/chatgpt/status", chatgpt_status), Route("/auth/oauth-test/status", oauth_e2e_status), Route("/auth/oauth-test", oauth_e2e_start), Route("/auth/oauth-test/callback", oauth_e2e_callback), Route("/auth/oauth-test.js", oauth_e2e_script), Route("/auth/oauth-test/exchange", oauth_e2e_exchange, methods=["POST"]), Route("/.well-known/oauth-protected-resource/mcp-oauth-staging", oauth_staging_metadata), Route("/.well-known/oauth-protected-resource", oauth_staging_metadata), Route("/mcp-oauth-staging", oauth_staging_gateway, methods=["GET", "POST", "DELETE"]), Mount("/", app=DemoBearerGate(mcp_asgi))], lifespan=lifespan)
+    Route("/garmin/push/permissions-change", garmin_push_disabled, methods=["POST"]), Route("/auth/mcp-oauth/status", oauth_staging_status), Route("/auth/chatgpt/status", chatgpt_status), Route("/auth/oauth-test/status", oauth_e2e_status), Route("/auth/oauth-test", oauth_e2e_start), Route("/auth/oauth-test/callback", oauth_e2e_callback), Route("/auth/oauth-test.js", oauth_e2e_script), Route("/auth/oauth-test/exchange", oauth_e2e_exchange, methods=["POST"]), Route("/.well-known/oauth-protected-resource/mcp-oauth-staging", oauth_staging_metadata), Route("/.well-known/oauth-protected-resource", oauth_staging_metadata), Route("/mcp-oauth-staging", oauth_staging_gateway, methods=["GET", "POST", "DELETE"]), Mount("/", app=DemoBearerGate(mcp_asgi))], middleware=[Middleware(GarminPushLockdown)], lifespan=lifespan)

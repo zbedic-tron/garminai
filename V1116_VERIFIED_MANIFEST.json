@@ -1,0 +1,42 @@
+{
+  "project": "GarminAI Public",
+  "verified_cloud_mcp_version": "1.1.16",
+  "verified_on": "2026-11-28",
+  "github_main_commit": "aba56a75120f586918d5a5a5930a6530e756ad29",
+  "ci_run_id": 46143485250,
+  "ci": {
+    "python": 387,
+    "python_subtests": 300,
+    "node_edge": 48,
+    "oauth_browser": 63,
+    "total": 798
+  },
+  "render": {
+    "confirmation_source": "USER_REPORTED",
+    "health_version": "1.1.16",
+    "threat_model": "EXPECTED_OUTPUT_REPORTED_OK"
+  },
+  "mcp": {
+    "verification_source": "DIRECT_AUTHENTICATED_TOOL_CALL",
+    "tool_count": 20,
+    "new_tool": "get_synthetic_ingress_threat_model",
+    "read_only": true,
+    "authenticated_mcp": true,
+    "subject_scoped": true,
+    "version": "1.1.16",
+    "lab_status": "LAB_PASS",
+    "synthetic_scenarios": 24,
+    "synthetic_scenarios_passed": 24,
+    "all_probes_rejected_unverified_sender": true
+  },
+  "production_readiness": "BLOCKED",
+  "verified_garmin_sender_evidence_gates": 0,
+  "garmin_sender_evidence_gates_total": 6,
+  "official_garmin_sender_mechanism_verified": false,
+  "live_garmin_push_enabled": false,
+  "real_garmin_activities_used": false,
+  "ai_data_sharing_enabled": false,
+  "automatic_retry_enabled": false,
+  "neon_independently_queried": false,
+  "added_cost_eur": 0
+}

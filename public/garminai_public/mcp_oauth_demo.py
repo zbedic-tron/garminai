@@ -247,3 +247,14 @@ def get_synthetic_ingress_threat_model(ctx: Context) -> dict:
     """
     from .garmin_ingress_threat_model_v1116 import threat_model_from_context
     return threat_model_from_context(ctx)
+
+
+@staging_mcp.tool()
+def get_garmin_production_lockdown(ctx: Context) -> dict:
+    """READ ONLY v1.1.17 authenticated in-process Garmin push lockdown audit.
+
+    Reports current ASGI middleware and protected routes only. Never reads
+    requests, secrets, Neon/D1, Garmin or user activities. Not sender proof.
+    """
+    from .garmin_production_lock_v1117 import lockdown_from_context
+    return lockdown_from_context(ctx)
