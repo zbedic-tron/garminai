@@ -1,48 +1,33 @@
-# GarminAI Public v1.1.14 — START HERE (DESIGN-ONLY)
+# GarminAI Public v1.1.14 — Sender Evidence Contract
 
-Datum: 28.11.2026.
+Datum: 28.11.2026. Status: **kodni delta pripremljen, nije deployovan**.
+Poslednje **cloud potvrđeno**: v1.1.13 Render + 17. MCP `get_garmin_sender_trust_audit` read-only (`REVIEW_REQUIRED`, `OFFICIAL_GARMIN_SENDER_SPEC_REQUIRED`).
 
-## SVRHA PAKETA
+## Šta donosi v1.1.14
 
-Ovo je **isključivo dokumentacioni, diferencijalni ZIP** za sledeću etapu `Garmin Sender Trust Evidence Contract`.
-**NIJE v1.1.14 implementacija, nije deploy paket i ne podiže verziju aplikacije.**
-Nije menjana aplikaciona logika, MCP alat, Cloudflare Worker, Neon baza niti Render konfiguracija.
+- Novi bezbedni modul `garmin_sender_evidence_v1114.py` sa šest postojećih dokaznih kapija i eksplicitnim statusima `PENDING`, `NOT_ESTABLISHED`, `NOT_VERIFIED` i `BLOCKED`.
+- Nova javna konfiguraciona ruta **GET `/garmin/ingress/sender-evidence`** bez korisničkih podataka i bez POST-a.
+- Novi **18. privatni MCP alat** `get_garmin_sender_evidence_contract`, samo uz verifikovani principal i bez promene baze.
+- `healthz` i indeks prikazuju 1.1.14 **tek kada se zaista izvrši deployment**.
+- 23 nova offline testa. Dva postojeća istorijska testa se usklađuju sa novom HTTP verzijom; v1.1.13 servis i njegova semantika ostaju nepromenjeni.
+- Nema novih PostgreSQL/D1 migracija, Cloudflare Worker deploya, env promenljivih, secret-a, retry-ja, AI deljenja ili stvarnog Garmin webhook-a.
 
-Razlog: u ovom razgovoru dostupni su kanonski dosije v1.1.13 i potvrđeni MCP rezultati, ali **ne i trenutno izvorno stablo privatnog GitHub repozitorijuma**. Bez uvida u kod ne treba izmišljati integraciju, menjati javne rute ili menjati Python module naslepo.
+## Kako pripremiti GitHub upload (Windows PowerShell)
 
-## TRENUTNO POTVRĐENO
+**Ovaj početni ZIP je source delta + bezbedni builder, nije još direktan upload ZIP.** Builder iz aktuelnog GitHub `main` čita tačno četiri ranije proverena fajla, potvrđuje njihove Git blob SHA vrednosti, dodaje nove izmene, pa pravi konačan ZIP sa **10 fajlova**. Ne upisuje ništa na GitHub i ne dodiruje Render, Neon, Cloudflare ili Garmin.
 
-- Render `GET /healthz`: `version=1.1.13`, `status=ok`, `mode=DEMO_ONLY`.
-- Render `GET /garmin/ingress/sender-trust`: `version=1.1.13`, `GARMIN_SENDER_TRUST_EVIDENCE_READ_ONLY`, `production_readiness=BLOCKED`, `sender_authentication_verified=false`.
-- Nakon Refresh tools novi 17. MCP `get_garmin_sender_trust_audit` pozvan je preko autentifikovane veze: `status=REVIEW_REQUIRED`, `attention=OFFICIAL_GARMIN_SENDER_SPEC_REQUIRED`, `subject_scoped=true`.
-- `garmin_push_enabled=false`, `real_garmin_activities_used=false`, `ai_data_sharing_enabled=false`, `automatic_retry_enabled=false`; sintetički operator flagovi isključeni.
-- `garmin_oauth=NOT_CONNECTED` na javnom DEMO health endpointu **nije** pouzdana tvrdnja o privatnom stanju korisnikovog OAuth naloga.
+1. Raspakuj ovaj ZIP u posebnu fasciklu (npr. `D:\Downloads\GarminAI-v1.1.14-Delta`).
+2. U toj fascikli otvori Windows PowerShell i izvrši: `powershell -ExecutionPolicy Bypass -File .\Build-V1114-Delta.ps1`.
+3. Ako dobiješ `PASS`, dobićeš `GarminAI-Public-v1.1.14-Upload-Ready-Delta.zip` i fasciklu `ready-v1114` sa istim sadržajem. To su pune datoteke za GitHub web upload, pod postojećim putanjama `public/...`.
+4. Ako bilo koji SHA ili očekivani deo koda ne odgovara, builder staje **pre bilo kakvog pisanja**. Ne forsirati izmene; prvo proveriti nove verzije. Ako lokalni PowerShell ne može da kontaktira GitHub API, pošalji grešku — ne prepisuj ručno.
+5. **Pre GitHub commita** pokrenuti testove nad kompletnim repozitorijumom u Python okruženju sa instaliranim zavisnostima: iz `public` pokrenuti `python -m unittest discover -s tests -p 'test_*.py'` i postojeće Node testove. U ovom razgovoru puni projektni regresioni testovi nisu mogli biti pokrenuti jer lokalno ne postoji kompletno runtime okruženje.
+6. Tek nakon testova upload iz `ready-v1114`: menjani `public/garminai_public/http_server.py`, `public/garminai_public/mcp_oauth_demo.py`, dva istorijska test fajla, novi modul, novi test, dokumentaciju i korenski `V1114_START_HERE_SR.md`. Commit aktivira postojeći Render autoDeploy. Bez drugih promena.
+7. Na Renderu proveriti `GET /healthz` = 1.1.14 i `GET /garmin/ingress/sender-evidence` = `BLOCKED`, `OFFICIAL_GARMIN_SENDER_SPEC_REQUIRED`. Onda ChatGPT GarminAI MCP `Refresh tools` (18 alata) i pozvati **samo** `get_garmin_sender_evidence_contract` read-only.
 
-## SADRŽAJ DELTA ZIP-A (4 fajla)
+## Zašto bez pravog Garmin sender verifikatora
 
-1. `V1114_START_HERE_SR.md` — ovo uputstvo.
-2. `public/docs/V1114_SENDER_TRUST_EVIDENCE_PLAN_SR.md` — bezbednosni zahtevi, trust boundaries, dokazni uslovi i budući API ugovor.
-3. `public/docs/V1114_SENDER_TRUST_TEST_MATRIX_SR.md` — scenario matrica sa kriterijumima prihvatanja.
-4. `public/docs/PROJECT_CONTINUITY_SR.md` — ažurirani dosije sa poslednjim potvrđenim cloud statusom.
+Zvanična, važeća partnerska specifikacija autentifikacije Garmin Activity API push pošiljaoca još nije bezbedno verifikovana. To se ne može zameniti IP adresom, proxy zaglavljem, korisničkim OAuth-om ili sintetičkim `LAB_TOKEN`/`BRIDGE_TOKEN`. Formalni ugovor o dokazima ostaje `PENDING` čak i posle lokalnog PASS-a.
 
-## ŠTA DALJE
+## Stalna ograničenja
 
-1. Obezbediti čitanje aktuelnog `zbedic-tron/garminai` izvornog koda preko GitHub konekcije, ili dostaviti ZIP trenutnog izvora (bez secrets, `.env`, `wrangler.toml`, tokena i privatnih Garmin dokumenata).
-2. Na osnovu izvora dizajnirati **minimalni** kodni v1.1.14 dodatak: read-only, bez live inbound POST rute, bez lažnih sender-verification tvrdnji.
-3. Proveriti pravila iz relevantne, zvanične Garmin partnerske specifikacije u privatnom portalu. Ne prenositi NDA ili poverljive materijale u javni GitHub niti u odgovor; dovoljno je beležiti proverene kodove statusa i zaključke koji se smeju deliti.
-4. Izvršiti lokalne Python/MCP testove i postojeće Node testove, sastaviti zaseban **kodni** delta ZIP sa manje od 100 fajlova. Tek taj naknadni paket može na GitHub/Render posle potvrde.
-
-## NE RADITI
-
-- **Ne deployovati ovaj paket kao verziju 1.1.14.** Dokumentaciju možeš arhivirati, ali nema razloga da se Render redeploy pokreće zbog ovog plana.
-- Ne menjati Garmin Endpoint Configuration, Garmin push, Cloudflare Worker, D1/Neon, OAuth, secrets ni Render environment.
-- Ne aktivirati live webhook, automatizovane retry-je, AI deljenje ili stvarne Garmin aktivnosti.
-- Ne koristiti `X-Forwarded-For`, proizvoljna zaglavlja, IP/CIDR podudaranje ili povezani korisnički OAuth kao jedini dokaz identiteta Garmin pošiljaoca.
-- Ne kupovati resurse: **0 € dodatnih troškova**.
-
-## JAVNE REFERENCE (NE ZAMENJUJU PARTNERSKU SPECIFIKACIJU)
-
-- https://developer.garmin.com/gc-developer-program/overview/ — Starter push-only.
-- https://developer.garmin.com/gc-developer-program/enterprise/program-faq/ — tehnički detalji unutar Garmin Developer Portala.
-
-Sve ostalo je status `NOT_ESTABLISHED` dok ne bude zvanično i dozvoljeno potvrđeno.
+**0 € dodatnih troškova**. Nema Garmin Endpoint Configuration, live POST prijema, stvarnih aktivnosti, AI deljenja, automatizovanog retry-ja, Cloudflare/Neon promena, secret-a u ZIP-u ili objavljivanja poverljive Garmin dokumentacije. Produkcioni status ostaje `BLOCKED`.

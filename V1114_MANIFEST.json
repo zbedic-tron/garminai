@@ -1,0 +1,43 @@
+{
+  "project": "GarminAI Public",
+  "version": "1.1.14",
+  "artifact_kind": "source_and_builder_delta_NOT_UPLOAD_READY",
+  "date": "2026-11-28",
+  "last_verified_cloud_version": "1.1.13",
+  "git_repo": "zbedic-tron/garminai",
+  "git_branch": "main",
+  "base_blob_shas": {
+    "public/garminai_public/http_server.py": "753a9b2c9d875e2ba477b0c649b1b3c4aa2021b1",
+    "public/garminai_public/mcp_oauth_demo.py": "58699d34d0bb54ae9b991c688a61273247993689",
+    "public/tests/test_garmin_operational_readiness_v1112.py": "520e326c09cd430a4047b6eae6cbff18c1dadf30",
+    "public/tests/test_garmin_sender_trust_v1113.py": "9aa646a3aac9ee2535d7219180a499e41daeab2f"
+  },
+  "new_mcp_tool": "get_garmin_sender_evidence_contract",
+  "new_http_route": "GET /garmin/ingress/sender-evidence",
+  "expected_upload_file_count_after_builder": 10,
+  "new_test_methods": 23,
+  "local_stubbed_smoke_test_count": 22,
+  "local_stubbed_smoke_test_passed": 22,
+  "full_repo_python_tests_ran": false,
+  "powershell_builder_executed": false,
+  "real_mcp_v1114_called": false,
+  "production_readiness": "BLOCKED",
+  "live_garmin_push_enabled": false,
+  "ai_sharing_enabled": false,
+  "rules": [
+    "0EUR",
+    "delta_under_100_files",
+    "no_live_push",
+    "no_real_activities",
+    "no_cloudflare_or_neon_changes",
+    "no_secrets"
+  ],
+  "files": [
+    "Build-V1114-Delta.ps1",
+    "V1114_START_HERE_SR.md",
+    "public/docs/PROJECT_CONTINUITY_SR.md",
+    "public/docs/V1114_SENDER_EVIDENCE_CONTRACT_SR.md",
+    "public/garminai_public/garmin_sender_evidence_v1114.py",
+    "public/tests/test_garmin_sender_evidence_v1114.py"
+  ]
+}
