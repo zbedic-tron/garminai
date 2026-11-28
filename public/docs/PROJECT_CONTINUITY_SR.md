@@ -1,3 +1,26 @@
+# GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.17 (CLOUD + MCP READ-ONLY POTVRĐENO)
+
+**28.11.2026.** Poslednja potvrđena cloud/MCP verzija je **v1.1.17** u bezbednom read-only dijagnostičkom opsegu. Produkcioni Garmin prijem ostaje **BLOCKED**. Svi prethodni statusi „nije deployovano“ ispod su istorijski.
+
+## Potvrđena v1.1.17
+
+- GitHub PR #4 spojen u `main`: commit `16e3a4e211386190472c9992229e1cdaf1965d05`. ASGI `GarminPushLockdown` blokira mutirajuće metode na `/garmin/push` i `/garmin/push/*`; postojeći `garmin_push_disabled` handleri ostaju druga linija zaštite.
+- GitHub Actions run `46144602636`: **408 Python PASS, 330 podtestova PASS, 48 Edge/Node PASS, 63 OAuth/browser PASS**, ukupno 849.
+- Korisnik je potvrdio da su Render `/healthz` i `/garmin/ingress/production-lock` provereni, te da je odrađen GarminAI MCP `Refresh tools`. Detalji javnog Render JSON-a nisu nezavisno očitani u ovoj sesiji.
+- **Direktno pozvan** privatni 21. MCP `get_garmin_production_lockdown`: `version=1.1.17`, `status=LOCKED_ROUTE_SNAPSHOT`, `read_only=true`, `authenticated_mcp=true`, `subject_scoped=true`, `asgi_lockdown_middleware_installed=true`, `expected_existing_push_routes=7`, `existing_push_routes_unchanged=true`, `unexpected_push_route_present=false`, `all_route_checks_passed=true`.
+- `production_readiness=BLOCKED`, `live_garmin_push_enabled=false`, `real_garmin_activities_used=false`, `ai_data_sharing_enabled=false`, `automatic_retry_enabled=false`, `sender_evidence_gates_verified=0/6`, `neon_independently_queried=false`.
+- Rezultat je **in-process ASGI snapshot**, ne test stvarnog Garmin potpisa, reverse-proxy provizije, live webhook dostupnosti, stvarnog ACK roka, Neon RLS ili ugovornih dozvola. Nije rađen upis ni pristup stvarnim Garmin aktivnostima.
+
+## Sledeći tehnički korak
+
+Prioritet ostaje `OFFICIAL_GARMIN_SENDER_SPEC_REQUIRED`. Za buduću produkciju posebno potvrditi stvarni partner-spec sender autentifikacioni mehanizam, edge provenance trust boundary, trajni ACK deadline i Garmin AI/third-party uslove. Ne uključivati Garmin Endpoint Configuration ili live ingress bez tih dokaza i eksplicitne dozvole.
+
+**Pravila:** nula EUR dodatnih troškova; diferencijalni ZIP <100 fajlova; bez live Garmin push-a, realnih aktivnosti, AI deljenja, automatskog retry-ja ili neodobrenih promena Neon/Cloudflare/Render konfiguracije.
+
+---
+
+## Istorijski dosije do v1.1.17 (raniji statusi su hronologija)
+
 # GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.17 (KOD NA PREGLEDNOJ GRANI)
 
 **Datum:** 28.11.2026. **Poslednja stvarno potvrđena cloud/MCP verzija: v1.1.16**, isključivo u read-only sintetičkom opsegu. **v1.1.17 još NIJE cloud/MCP potvrđen.** Produkcioni Garmin prijem ostaje `BLOCKED`.
