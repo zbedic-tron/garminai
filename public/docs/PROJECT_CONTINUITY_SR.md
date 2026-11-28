@@ -1,3 +1,27 @@
+# GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.16 (CLOUD + MCP READ-ONLY POTVRĐENO)
+
+**28.11.2026.** Poslednja potvrđena cloud/MCP verzija: **v1.1.16** (samo sintetički/read-only opseg). Produkcioni Garmin prijem ostaje `BLOCKED`. Sve istorijske oznake „nije deployovano“ u prethodnim poglavljima predstavljaju tadašnje stanje i više nisu aktuelne.
+
+## Potvrđeni rezultati
+
+- PR #3 uspešno spojen u `main`, commit `aba56a75120f586918d5a5a5930a6530e756ad29`; read-only GET `/garmin/ingress/threat-model` i 20. MCP `get_synthetic_ingress_threat_model`.
+- GitHub Actions run `46143485250` uspešan: **387 Python PASS, 300 Python podtestova PASS, 48 Edge/Node PASS, 63 OAuth/browser PASS**, ukupno 798.
+- Korisnik je potvrdio da Render `/healthz` prikazuje `1.1.16`, `/garmin/ingress/threat-model` daje očekivani odgovor i da je urađen MCP `Refresh tools`. Render JSON ovde nije direktno ponovo očitan; potvrda je korisnikova.
+- **U ovoj sesiji direktno pozvan 20. MCP alat:** `get_synthetic_ingress_threat_model` vratio `version=1.1.16`, `mode=OFFLINE_TRUSTED_INGRESS_THREAT_MODEL`, `status=LAB_PASS`, `synthetic_scenarios=24`, `synthetic_scenarios_passed=24`, `authenticated_mcp=true`, `subject_scoped=true`, `read_only=true`.
+- Svaka od 24 izmišljene negativne probe vratila `result=PASS`, `sender_authenticated=false` i `production_ingress_authorized=false`. To potvrđuje ispravno laboratorijsko odbijanje, **ne** stvarnu Garmin autentifikaciju.
+- `production_readiness=BLOCKED`, `live_garmin_push_enabled=false`, `ai_data_sharing_enabled=false`, `automatic_retry_enabled=false`, `cloudflare_worker_scope=SYNTHETIC_ONLY`, `neon_independently_queried=false`, šest Garmin sender evidence kapija `0/6`.
+- Nije pozivan stvarni Garmin, nije otvaran live push, nisu učitavane stvarne aktivnosti niti izvršavani Neon/D1 upisi ili Cloudflare migracije.
+
+## Dalji korak
+
+Prioritet i dalje `OFFICIAL_GARMIN_SENDER_SPEC_REQUIRED`: pribaviti i proveriti zvaničnu partnersku specifikaciju autentifikacije webhook pošiljaoca, pa zasebno dokumentovati stvarni trusted-edge trust boundary, trajni live ACK/deadline i Garmin ugovorna pravila za AI i treće strane. Sintetički PASS ne zatvara nijednu od šest evidencionih kapija.
+
+**Nepregovariva pravila:** 0 EUR dodatnih troškova, diferencijalni ZIP <100 fajlova, bez live Garmin prijema, stvarnih aktivnosti, automatskog retry-ja, AI deljenja ili promena infrastrukture bez posebnog odobrenja.
+
+---
+
+## Istorijski dosije do v1.1.16 (čuvati kao hronologiju)
+
 # GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.16 (KOD NA PREGLEDNOJ GRANI)
 
 **28.11.2026.** Poslednja stvarno potvrđena cloud/MCP verzija: **v1.1.15** (read-only, 14/14 sintetičkih ACK testova). **v1.1.16 još nije deployovan niti potvrđen stvarnim MCP pozivom.** Produkcioni Garmin push ostaje `BLOCKED`.
