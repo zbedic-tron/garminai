@@ -1,0 +1,41 @@
+{
+  "project": "GarminAI Public",
+  "verified_cloud_mcp_version": "1.1.17",
+  "verification_date": "2026-11-28",
+  "github_main_commit": "16e3a4e211386190472c9992229e1cdaf1965d05",
+  "ci_run_id": 46144602636,
+  "ci": {
+    "python": 408,
+    "python_subtests": 330,
+    "edge_node": 48,
+    "oauth_browser": 63,
+    "total": 849
+  },
+  "render": {
+    "user_reported_ok": true,
+    "independently_retrieved_in_this_session": false
+  },
+  "mcp": {
+    "tool_count": 21,
+    "new_tool": "get_garmin_production_lockdown",
+    "called_directly": true,
+    "status": "LOCKED_ROUTE_SNAPSHOT",
+    "read_only": true,
+    "authenticated_mcp": true,
+    "subject_scoped": true,
+    "asgi_lockdown_middleware_installed": true,
+    "existing_push_routes": 7,
+    "existing_push_routes_unchanged": true,
+    "unexpected_push_route_present": false,
+    "all_route_checks_passed": true,
+    "neon_independently_queried": false
+  },
+  "production_readiness": "BLOCKED",
+  "garmin_sender_evidence_gates_verified": 0,
+  "garmin_sender_evidence_gates_total": 6,
+  "live_garmin_push_enabled": false,
+  "real_garmin_activities_used": false,
+  "ai_data_sharing_enabled": false,
+  "automatic_retry_enabled": false,
+  "extra_cost_eur": 0
+}
