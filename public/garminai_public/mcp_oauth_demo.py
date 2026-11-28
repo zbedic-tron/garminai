@@ -213,3 +213,14 @@ def get_garmin_sender_trust_audit(ctx: Context) -> dict:
     """
     from .garmin_sender_trust_v1113 import sender_trust_from_context
     return sender_trust_from_context(ctx)
+
+
+@staging_mcp.tool()
+def get_garmin_sender_evidence_contract(ctx: Context) -> dict:
+    """READ ONLY v1.1.14 Garmin sender evidence checklist, verified caller only.
+
+    This does not authenticate live Garmin webhook senders, accept payloads,
+    change databases, start retries, or grant production readiness.
+    """
+    from .garmin_sender_evidence_v1114 import evidence_from_context
+    return evidence_from_context(ctx)
