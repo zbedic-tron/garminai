@@ -164,3 +164,27 @@ def get_synthetic_delivery_integrity(ctx: Context) -> dict:
     """
     from .garmin_delivery_integrity_v1110 import integrity_from_context
     return integrity_from_context(ctx)
+
+
+@staging_mcp.tool()
+def get_synthetic_delivery_monitor(ctx: Context) -> dict:
+    """READ ONLY v1.1.11: user-scoped fictional backlog, attempt budget and code-only journal.
+
+    No source identifiers, activity payloads, secrets, real Garmin data or
+    production claims. The Worker inspect route cannot mutate D1.
+    """
+    from .garmin_delivery_monitor_v1111 import monitor_from_context
+    return monitor_from_context(ctx)
+
+
+@staging_mcp.tool()
+def run_synthetic_delivery_monitor_scenario(confirmation: str, scenario: str, ctx: Context) -> dict:
+    """Operator-approved v1.1.11 fictional claim/fault/recovery laboratory.
+
+    Requires RUN_SYNTHETIC_MONITOR_V1111 AND
+    GARMINAI_EDGE_MONITOR_STAGING_ENABLED=1. Scenarios: SEED_PENDING,
+    SIMULATE_NEON_UNAVAILABLE, SIMULATE_ACK_UNAVAILABLE, RECOVER.
+    Cloudflare D1 enforces four atomic claims; no scheduled retry or Garmin push.
+    """
+    from .garmin_delivery_monitor_v1111 import scenario_from_context
+    return scenario_from_context(ctx, confirmation, scenario)

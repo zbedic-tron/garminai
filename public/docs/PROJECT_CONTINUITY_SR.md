@@ -1,3 +1,60 @@
+# GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.11
+
+**Datum pripreme:** 28. novembar 2026. **Poslednje stvarno potvrđeno stanje u korisnikovom Render/Cloudflare/Neon okruženju: v1.1.10 PASS.** v1.1.11 je **pripremljen, lokalno testiran i zapakovan**, ali **NIJE deployovan** niti je bilo stvarnih udaljenih v1.1.11 operacija. Ne tvrdimo drugačije.
+
+## 1. Poslednji stvarno potvrđen rezultat — 28.11.2026, v1.1.10
+
+Korisnik je na Renderu potvrdio `/healthz` verziju `1.1.10` i konfiguracionu rutu `/garmin/ingress/delivery-integrity` sa `production_readiness=BLOCKED`. GarminAI MCP Refresh tools je uspeo. Zatim smo **direktno pozvali** privatni read-only alat `get_synthetic_delivery_integrity`, koji je vratio:
+
+- `status=VERIFIED_ACKED`, `attention=NONE`, `read_only=true`.
+- `d1_delivery_state=ACKED_SYNTHETIC`, `d1_claim_attempts=3`.
+- `neon_receipt_state=MATCHED`, **`neon_independently_queried=true`**, `receipt_consistent=true`.
+- `subject_scoped=true`; nikakav novi upis ni retry.
+- `real_garmin_activities_used=false`, `garmin_push_enabled=false`, `ai_data_sharing_enabled=false`; `production_readiness=BLOCKED`.
+
+Ovo je stvarni dokaz nezavisne RLS read-only Neon provere **jednog v1.1.8 fiktivnog događaja**, ne automatskog rada sa Garmin podacima. Ovde nastavljamo.
+
+## 2. Šta smo pripremili u v1.1.11 (NIJE LIVE)
+
+**Synthetic Delivery Monitoring & Bounded Failure History.** U postojećoj Cloudflare D1 bazi dodaju se ISKLJUČIVO `lab_monitor_v1111` i `lab_monitor_history_v1111` putem `schema_monitor_v1111.sql`. Odvojeni su od postojećih ranijih redova, naročito v1.1.8 `ACKED_SYNTHETIC`. **Nema Neon migracije, novih Cloudflare resursa ili rotacije tajni.**
+
+- Jedan HMAC-pseudonimizovan v1.1.11 fiktivni događaj po verifikovanom korisniku, bez stvarnih Garmin aktivnosti u Cloudflare-u.
+- **Atomski limit u D1:** najviše četiri `claim` zahtevа po događaju. `D1.batch` upisuje broj pokušaja i kod u ograničeni dnevnik, a `claim_accepted` potvrđuje da li je konkretni UPDATE prošao (dozvoljen 4. pokušaj, odbijen 5.). Nema background ponavljanja.
+- Kôd-only redovi `SEED`, `CLAIM`, `FAIL`, `ACK`, najviše deset redova po događaju; MCP vraća poslednjih šest. Dozvoljene dve **simulirane** greške: `SIMULATED_NEON_UNAVAILABLE`, `SIMULATED_D1_ACK_UNAVAILABLE`; ne čuvaju se realni exception stringovi niti tokeni.
+- `age_bucket` je **starost fiktivnog D1 reda od njegovog kreiranja**, a ne dokaz vremena dostave. `PENDING` preko 30 min označava `PENDING_AGED_REVIEW`, iscrpljen pokušaj `ATTEMPT_LIMIT_REACHED`.
+- Novi 14. MCP `get_synthetic_delivery_monitor` **read-only**; 15. MCP `run_synthetic_delivery_monitor_scenario` radi samo sa `confirmation=RUN_SYNTHETIC_MONITOR_V1111` i Render `GARMINAI_EDGE_MONITOR_STAGING_ENABLED=1` (inače 0). Scenariji: `SEED_PENDING`, `SIMULATE_NEON_UNAVAILABLE`, `SIMULATE_ACK_UNAVAILABLE`, `RECOVER`. Poslednja dva koriste samo novu unapred fiksiranu fikcionu Neon inbox stavku; ACK tek nakon potvrđenog upisa.
+- Nova javna Render GET ruta `/garmin/ingress/delivery-monitor` je samo konfiguraciona, bez podataka o korisnicima. Worker GET `/_lab/monitor/status` je samo health konfiguracija. Stvarni korisnički status isključivo preko autentifikovanog MCP.
+
+**Lokalna verifikacija:** 296 Python testa i 104 podtesta PASS, 59 Edge Node testova PASS (uključujući stvarno izvršavanje SQL protiv lokalne SQLite), 63 OAuth/browser simulacije PASS. Python `mcp` runtime nije lokalno dostupan, PowerShell skripta nije pokrenuta na Windowsu; nijedan Cloudflare/Render/Neon udaljeni test v1.1.11 nije izveden.
+
+## 3. Bezbedan sledeći korak za korisnika
+
+1. Raspakovati `GarminAI-Public-v1.1.11-Synthetic-Delivery-Monitor-Delta.zip` preko postojećeg projekta, sa `public/` putanjama. Diferencijalni ZIP <100 fajlova. Lokalno Cloudflare okruženje: `D:\Downloads\GarminAI-Public-v1.1.6\public\edge_lab_v116` — čuvati postojeći `wrangler.toml`.
+2. Korisnik izvršava `Install-Monitor-V1111.ps1 -Deploy` uz potvrde `FREE` i `SYNTHETIC`. Skripta dodaje 2 tabele u **postojeći** D1 i deployuje samo synthetic Worker; ne pokretati stari `Setup-Cloudflare-Free.ps1`.
+3. GitHub `zbedic-tron/garminai` → upload promenjenih `public/` fajlova i Commit → Render Free health `1.1.11`.
+4. `GET /garmin/ingress/delivery-monitor` treba da bude `BLOCKED`, sa `operator_synthetic_test_enabled=false`. Refresh GarminAI MCP (ukupno 15 alata), pozvati **samo** read-only `get_synthetic_delivery_monitor`; očekivano `NOT_STARTED` (nov v1.1.11 događaj, stare isporuke netaknute).
+5. **Tek posle potvrde korisnika** za simulirane upise: staviti novi flag privremeno na 1, pozvati četiri navedena scenarija, vratiti flag na `0`. Nije unapred garantovan PASS; rezultat će potvrditi korisnikov cloud.
+
+## 4. Trajna pravila
+
+- **0 € dodatnih troškova.** Postojeći Cloudflare Workers Free + D1, Render Free, Neon besplatno. Ako servis zahteva karticu ili upgrade, STOP.
+- Garmin Endpoint Configuration **ne uključivati**, produkcioni `/garmin/push/*` ostaje 503; nema realnog sender authentication niti AI dozvola. Ne aktivirati Garmin aktivnosti u MCP/ChatGPT.
+- `LAB_TOKEN` i `BRIDGE_TOKEN` ostaju netaknuti, ne šalju se u razgovor, ne ulaze u ZIP, kao ni `wrangler.toml`. `DATABASE_URL`, RLS FORCE i OAuth link se ne menjaju.
+- Svi stari operatorski flag-ovi 0, novi `GARMINAI_EDGE_MONITOR_STAGING_ENABLED` 0 osim eksplicitno odobrenog sintetičkog testa.
+- Ovo nije monitoring produkcionih isporuka, nije opšti queue/scheduler, ne prikazuje sve korisnike, ne garantuje Garmin rok od 30 s.
+- Garmin Starter je push-only; potvrde pošiljaoca, SLA i Garminova pravila o AI deljenju su nezavisni otvoreni blokatori live bete.
+
+## 5. Raspoloživa dokumentacija
+
+- Korenski `V1111_START_HERE_SR.md` — detaljan postupak instalacije, PS komande, testni scenariji.
+- `public/docs/V1111_SYNTHETIC_DELIVERY_MONITOR_SR.md` — granice SQL evidencije, retry semantika, privatnost.
+- Ovaj `public/docs/PROJECT_CONTINUITY_SR.md` — kanonsko stanje za budući thread.
+- Ranije verzije (v1.1.6–v1.1.10) opisane su u istorijskim delovima niže. **Tamošnji nazivi „trenutno“ nisu aktuelni; ovaj prvi odeljak ima prednost.**
+
+---
+
+# ISTORIJA (niže se nalaze prethodni statusi, NE smatraju se aktuelnim)
+
 # GarminAI Public — KANONSKI DOSIJE v1.1.10 (lokalno pripremljeno, nije još instalirano)
 
 **Datum:** 28.11.2026. **Poslednja korisnički potvrđena verzija: v1.1.9 read-only observability PASS.** v1.1.10 je kompletiran i lokalno testiran, ali **nije objavljen na Renderu, ni testiran na pravom Neonu**. Prethodni naslov u istorijskom tekstu ispod koji tvrdi „v1.1.9 nije instaliran“ jeste zastareo: korisnik je naknadno potvrdio `get_synthetic_delivery_observability`.

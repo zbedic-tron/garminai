@@ -1,0 +1,47 @@
+{
+  "version": "1.1.11",
+  "type": "differential_overlay",
+  "base_required": "1.1.10 verified deployment",
+  "status": "LOCAL_TESTED_NOT_DEPLOYED",
+  "date": "2026-11-28",
+  "purpose": "SYNTHETIC_ONLY_D1_BOUNDED_MONITOR_CODE_JOURNAL",
+  "project_file_count": 19,
+  "total_entries": 21,
+  "local_verification": {
+    "python_test_cases_passed": 296,
+    "python_subtests_passed": 104,
+    "edge_js_test_cases_passed": 59,
+    "oauth_browser_simulations_passed": 63,
+    "remote_cloudflare_neon_tests_performed": false,
+    "powershell_executed_on_windows": false
+  },
+  "restrictions": [
+    "NO_REAL_GARMIN_DATA",
+    "NO_PUBLIC_PUSH",
+    "NO_NEW_NEON_MIGRATION",
+    "NO_CLOUDFLARE_DB_CREATION",
+    "NO_TOKEN_ROTATION",
+    "NO_PAID_UPGRADE"
+  ],
+  "files": {
+    "public/README.md": "13a70ce518cf8c353d33c91f65779360cf06186f242374eca726f79701291668",
+    "public/docs/PROJECT_CONTINUITY_SR.md": "b0655073ee62657f641a3f4ae7fddb30d8af07662ee6560a43af0ea9a13e04fc",
+    "public/docs/V1111_SYNTHETIC_DELIVERY_MONITOR_SR.md": "caa5775b32ac08dec60aaf327ab0c0fe63d39abd59ca8e3463b3078ab89e2d9f",
+    "public/edge_lab_v116/README_SR.md": "7c76e8690b53836956cf9cbdefa6e95f2bf4735708038b69833f8b35d7e20394",
+    "public/edge_lab_v116/Install-Monitor-V1111.ps1": "0c748657483ac6a81623c463a839d59955eb9df1e90587a0e71c54c8891ef4f4",
+    "public/edge_lab_v116/monitor_v1111.mjs": "b6bc0c68eaefc6df0f537d9e0dd786df67a21fca21f7b3a224c17ca80abcf8cc",
+    "public/edge_lab_v116/schema_monitor_v1111.sql": "f1ba3074d377ecae2337d3352aa34063f7836acecad9fe06ba629671668b46ce",
+    "public/edge_lab_v116/test_monitor_v1111.mjs": "96cb29e2e1fd77c281ea36bbefa6f46b9413e68f9deab5b99e6d434237aee0d2",
+    "public/edge_lab_v116/worker.mjs": "0d09af0576943a6445d5d100aca693263bd016e69356c7869bed4918edca9b45",
+    "public/garminai_public/garmin_delivery_monitor_v1111.py": "496e7ee087436615eba113cf4a9cd14721fa436dc077c1b1284afc5af208dfd3",
+    "public/garminai_public/garmin_delivery_monitor_status_v1111.py": "0eb8574500d6f8095918608e04f4384a1d1e574a317192bb2af230b837291a1c",
+    "public/garminai_public/http_server.py": "b7f0deea505be2f0354169850f4d8500d2a8171a7d58a559b948cfcc85e72f08",
+    "public/garminai_public/mcp_oauth_demo.py": "53748c80f75f90e76b13c01965fe010996a82a0daf4105829da264b8a358c44d",
+    "public/tests/test_garmin_delivery_monitor_v1111.py": "885c6b4d01229c390412cc464786576efd4746aabcb0fa33d5ba2acfb79e1978",
+    "public/tests/test_auth_staging_v0843.py": "7d524caa210d4977b834001ff9643dd9f7dbaa81f35045a52276813dabf77ca3",
+    "public/tests/test_oauth_ui_v086.py": "188d5a02011ba9024c60a93b74806c9f48255bda8e7961614a1ae125c94111f5",
+    "public/tests/test_neon_auth_v083.py": "389eaa7f03446652dc02089310b386623da615b9d7bb59d7aa6e576309aad4fc",
+    "public/tests/test_garmin_edge_lab_v115.py": "564ec90ba91b529b70f346517cc20b2245adfb0f1016ac39f188dbc6fb3af082",
+    "public/tests/test_mcp_stabilization_v092.py": "fe7ee65d1a22ea62f6afef4da031cfd96a0f0dce1ec8dae085d53bcfa8740637"
+  }
+}

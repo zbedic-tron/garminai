@@ -1,3 +1,9 @@
+## v1.1.11 — Synthetic Delivery Monitor (pripremljeno, još nije deployovano)
+
+Jedna nova HMAC-pseudonimizovana fiktivna isporuka po verifikovanom nalogu u POSTOJEĆOJ Cloudflare D1 bazi. Novi `lab_monitor_v1111` i `lab_monitor_history_v1111` beleže do četiri atomski ograničena claim pokušaja i najviše deset unapred dozvoljenih zapisa o simuliranim isporukama. Privatni MCP alati su `get_synthetic_delivery_monitor` (read-only) i `run_synthetic_delivery_monitor_scenario` (samo uz `RUN_SYNTHETIC_MONITOR_V1111` i `GARMINAI_EDGE_MONITOR_STAGING_ENABLED=1`). Cloudflare Worker nikad ne šalje ništa ka Neonu, a stvarni Garmin push ostaje 503.
+
+Instalacija i bezbednosna uputstva: `V1111_START_HERE_SR.md` (u ZIP korenu) i `docs/V1111_SYNTHETIC_DELIVERY_MONITOR_SR.md`. Novi sloj ne menja postojeći `lab_recovery_v118` niti ranije potvrđeni `VERIFIED_ACKED` rezultat v1.1.10. Nema novih Cloudflare resursa, tajni, Neon migracija, automatskog retry-ja ili dodatnih troškova.
+
 # GarminAI Public v1.1.10 — Synthetic Delivery Integrity (read-only)
 
 **Novo:** privatni MCP `get_synthetic_delivery_integrity` nezavisno proverava u Neon PostgreSQL da li **tačno poznati sintetički v1.1.8 inbox zapis** odgovara Cloudflare D1 ACK evidenciji. Koristi verifikovan Neon subject, FORCE RLS, isključivo aplikacionu ulogu `garminai_app`, `SET TRANSACTION READ ONLY`, parametarski upit za jedan fiksni sintetički identifikator i upoređivanje `payload_sha256` i normalizovanog JSON sažetka. Ne vraća korisničke ID-eve, sažetke, hashove niti tajne.

@@ -58,3 +58,8 @@ Render ostaje netaknut. Ako želiš da obrišeš samo sintetički Worker, može�
 - https://developers.cloudflare.com/workers/configuration/secrets/
 - https://developers.cloudflare.com/workers/platform/limits/
 - https://developers.cloudflare.com/d1/platform/limits/
+
+
+## v1.1.11 monitor — nadogradnja postojeće baze
+
+NE pokretati `Setup-Cloudflare-Free.ps1`. Prvo raspakovati diferencijalni v1.1.11 ZIP preko lokalnog projekta koji već sadrži `wrangler.toml`, zatim `Install-Monitor-V1111.ps1 -Deploy`. Skripta primenjuje samo `schema_monitor_v1111.sql` na već postojeću D1 bazu, deployuje izmenjeni Worker i proverava `/_lab/monitor/status`. Ne rotira `LAB_TOKEN` ili `BRIDGE_TOKEN`. Koristi isključivo sintezu podataka i ne uključuje produkcioni Garmin push.
