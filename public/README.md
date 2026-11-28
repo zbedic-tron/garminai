@@ -1,3 +1,18 @@
+# GarminAI Public v1.1.10 — Synthetic Delivery Integrity (read-only)
+
+**Novo:** privatni MCP `get_synthetic_delivery_integrity` nezavisno proverava u Neon PostgreSQL da li **tačno poznati sintetički v1.1.8 inbox zapis** odgovara Cloudflare D1 ACK evidenciji. Koristi verifikovan Neon subject, FORCE RLS, isključivo aplikacionu ulogu `garminai_app`, `SET TRANSACTION READ ONLY`, parametarski upit za jedan fiksni sintetički identifikator i upoređivanje `payload_sha256` i normalizovanog JSON sažetka. Ne vraća korisničke ID-eve, sažetke, hashove niti tajne.
+
+- `VERIFIED_ACKED` samo kada je D1 `ACKED_SYNTHETIC` i Neon **nezavisno pročitan** sa tačno očekivanim sadržajem.
+- `ACKED_NEON_MISSING` / `ACKED_NEON_MISMATCH` zahtevaju operatorski pregled, ali **ne** automatski retry ili ispravljanje baze.
+- `INDETERMINATE` ako Neon nije dostupan / nema verificirane veze / D1 nije dostupan; nikada se ne prikazuje kao nedostajući Neon red bez SQL provere.
+- Javni GET `/garmin/ingress/delivery-integrity` prikazuje samo konfiguraciju, nikad D1/Neon podatke.
+- **Bez novih D1/Neon migracija, Cloudflare promena, tajni, Render flagova ili dodatnih troškova.** Ne uključuje automatski background retry, nove istorijske greške ili produkcioni Garmin push.
+- **Stvarne Garmin aktivnosti, javni webhook i AI deljenje ostaju isključeni**, `/garmin/ingress/readiness` je i dalje `BLOCKED`.
+
+Pročitaj `V1110_START_HERE_SR.md` iz ZIP-a i `docs/V1110_SYNTHETIC_DELIVERY_INTEGRITY_SR.md`.
+
+---
+
 # GarminAI Public v1.1.9 — Synthetic Delivery Reliability & Observability
 
 **Nova bezbedna nadogradnja:** 2 MCP alata za privatni pregled postojećeg sintetičkog v1.1.8 D1 statusa i izričito potvrđen ručni retry **samo dok događaj čeka**. D1 već ima `ACKED_SYNTHETIC` sa 3 pokušaja posle potvrđenog v1.1.8 testa; taj zapis v1.1.9 ne resetuje niti ponavlja.

@@ -1,0 +1,77 @@
+{
+  "release": "1.1.10",
+  "base": "GarminAI Public v1.1.9 (plus earlier v1.1.8.1 local parser hotfix)",
+  "date": "2026-11-28",
+  "type": "DELTA_ONLY",
+  "status": "LOCALLY_TESTED_NOT_DEPLOYED",
+  "purpose": "Independent READ-ONLY fixed synthetic D1 vs Neon receipt integrity audit",
+  "garmin_push_enabled": false,
+  "real_garmin_data_used": false,
+  "ai_data_sharing_enabled": false,
+  "cloudflare_worker_change_required": false,
+  "neon_or_d1_migration_required": false,
+  "new_render_flags_required": false,
+  "expected_authenticated_mcp_tool_count": 13,
+  "files": [
+    {
+      "path": "public/README.md",
+      "sha256": "ea4ba90c6fe1c1478fff94dbd8d624ca10e14e0dd5015deed2dcc56e7ccd53b4"
+    },
+    {
+      "path": "public/docs/PROJECT_CONTINUITY_SR.md",
+      "sha256": "81f305eabab97b50db74213576aa1ded95c063509e646a14119f5d716f55f64e"
+    },
+    {
+      "path": "public/docs/V1110_SYNTHETIC_DELIVERY_INTEGRITY_SR.md",
+      "sha256": "e825e4e0f5ebe5af7086a7d8d656c94179f0fc8709c2f020703089b8bd63d682"
+    },
+    {
+      "path": "public/garminai_public/garmin_delivery_integrity_v1110.py",
+      "sha256": "8409873d2ea3cc0f90f379f155a26db9f5aef8e5ece72f523765dbe07fdd2d20"
+    },
+    {
+      "path": "public/garminai_public/garmin_delivery_integrity_status_v1110.py",
+      "sha256": "abf7624d8be9d58428fe11eff1d1713bc19da6d994acc18c3aeeab5a0d031013"
+    },
+    {
+      "path": "public/garminai_public/http_server.py",
+      "sha256": "94683e4cdc711876d1833d764c19cf7a85c000564cb8026c6804e5b1f201e0ea"
+    },
+    {
+      "path": "public/garminai_public/mcp_oauth_demo.py",
+      "sha256": "4ed359d48e2a0b720bf97f202f0592aa9819e3dd622fdda9c6a96e4a5899f529"
+    },
+    {
+      "path": "public/garminai_public/garmin_activity_staging.py",
+      "sha256": "875cbdc91120121dc89c3271105ee7b6e63e1db551e91de1a019f7ce5b9af9e7"
+    },
+    {
+      "path": "public/tests/test_garmin_delivery_integrity_v1110.py",
+      "sha256": "4f88a1980144ff8348a942202186113a4289f5a31891918450dfdd15eeeb58d9"
+    },
+    {
+      "path": "public/tests/test_mcp_stabilization_v092.py",
+      "sha256": "7ff356523c8694301d9f8f0c3305c19a5254c6e514240c7c91e72554f470a738"
+    },
+    {
+      "path": "public/tests/test_auth_staging_v0843.py",
+      "sha256": "f5bc77e686d8d9caade189a4e951bf65746919f7059827d88b353f41ee0355ca"
+    },
+    {
+      "path": "public/tests/test_oauth_ui_v086.py",
+      "sha256": "a4da45e2054ab985dd30a5ca4116c5d55ccc7ebd30d7e8a3441221c10476f1cb"
+    },
+    {
+      "path": "public/tests/test_garmin_activity_staging_v100.py",
+      "sha256": "a81f25a91ae5c3c50b0464c58b7a04a4c134678bf40c3a69dd69464c6aa71744"
+    },
+    {
+      "path": "public/tests/test_garmin_edge_lab_v115.py",
+      "sha256": "e7822ce177e09e12ce14016f62e775ea0df82b2e1523934d7f9b65d133a9a5c6"
+    },
+    {
+      "path": "public/tests/test_neon_auth_v083.py",
+      "sha256": "c02fd303b179bca8e93be28a30edb4d3e43a78f29e9b8f5e7dd6e09f0fe17c2a"
+    }
+  ]
+}

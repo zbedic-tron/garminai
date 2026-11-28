@@ -1,3 +1,39 @@
+# GarminAI Public — KANONSKI DOSIJE v1.1.10 (lokalno pripremljeno, nije još instalirano)
+
+**Datum:** 28.11.2026. **Poslednja korisnički potvrđena verzija: v1.1.9 read-only observability PASS.** v1.1.10 je kompletiran i lokalno testiran, ali **nije objavljen na Renderu, ni testiran na pravom Neonu**. Prethodni naslov u istorijskom tekstu ispod koji tvrdi „v1.1.9 nije instaliran“ jeste zastareo: korisnik je naknadno potvrdio `get_synthetic_delivery_observability`.
+
+## Potvrđeno stanje na 28.11.2026.
+
+1. Korisnik je preko GarminAI MCP pozvao `get_synthetic_delivery_observability` — **read-only PASS**: D1 `ACKED_SYNTHETIC`, ACK `true`, tri claim pokušaja, preostala tri dozvoljena ručna pokušaja, ali **retry isključen**, nema automatskog retry-a, `attention=NONE`, `production_readiness=BLOCKED`, `neon_independently_queried=false`. Nije izvršen dodatni upis.
+2. Ranije su kroz v1.1.8 potvrđena sva četiri sintetička recovery scenarija i završni D1 `ACKED_SYNTHETIC`; v1.1.7 sintetički D1 → Neon → ACK takođe PASS.
+3. Render testni operator flags ostaju isključeni; nema realnog Garmin push-a, stvarnih Garmin aktivnosti u AI ili promena licenci.
+4. GitHub: `zbedic-tron/garminai`, kod u `public/`. Render Free: `https://garminai-public-demo.onrender.com`. Cloudflare Worker Free: `https://garminai-synthetic-edge-v116.zbedic.workers.dev`, postojeća D1 baza. Neon `garminai_app` + FORCE RLS + postojeća SQL migracija 005.
+
+## Šta je novo i samo lokalno potvrđeno u v1.1.10
+
+- 13. privatni MCP alat `get_synthetic_delivery_integrity`, **samo čitanje** postojeće sintetičke D1 evidencije i **nezavisna Neon SQL verifikacija** jednog fiksnog testnog reda.
+- Read-only transakcija + provera role/RLS i sadržaja/digesta; javni `/garmin/ingress/delivery-integrity` je konfiguracioni status bez korisničkih zapisa.
+- **286 Python testova + 104 podtesta**, 50 JavaScript Edge testova, 63 OAuth/browser simulacije PASS. Fizički cross-cloud v1.1.10 nije još proveravan; `mcp` paket nije dostupan za lokalni ASGI startup.
+- **Nema** novih Neon ili D1 šema, migracija, Cloudflare deploy-a, Render env promena ili tajni. Samo GitHub delta + Render deploy, potom Refresh tools, GET health/config, read-only MCP provera.
+
+**Očekivani, ali nepotvrđeni MCP rezultat v1.1.10:** `VERIFIED_ACKED`, `d1_delivery_state=ACKED_SYNTHETIC`, `neon_receipt_state=MATCHED`, `neon_independently_queried=true`, `d1_claim_attempts=3`. Ako rezultat odstupa, nema auto-popravke ili retry-a; najpre bezbedna analiza.
+
+## Kritična pravila (ne menjati)
+
+- **0 € dodatnih troškova.** Samo besplatni planovi; diferencijalni ZIP <100 fajlova, bez prepisivanja celog GitHub projekta.
+- Stvarni Garmin push endpointi ostaju `503`; **NE** uključivati Garmin Endpoint Configuration. Stvarni podaci ne ulaze u ChatGPT ili Cloudflare; AI deljenje nije omogućeno.
+- Ne rotirati `LAB_TOKEN`/`BRIDGE_TOKEN` niti menjati `DATABASE_URL`, Neon RLS, dozvole, OAuth povezivanje ili lokalne `wrangler.toml` fajlove.
+- Pravi Garmin sender authentication, rokovi prijema i AI/licencna usklađenost ostaju otvoreni blokatori live bete.
+- Ne zamišljati da trenutna v1.1.8 D1 šema ima zapamćenu istoriju pojedinačnih grešaka, automatsku isporuku ili vreme poslednjeg ACK-a.
+
+## Tačan sledeći korak
+
+Kada korisnik odobri deployment: raspakovati `GarminAI-Public-v1.1.10-Synthetic-Delivery-Integrity-Delta.zip` uz očuvanje postojeće strukture `public/`, commit, proveriti `/healthz` = 1.1.10, `GET /garmin/ingress/delivery-integrity` = 1.1.10/`BLOCKED`, `GarminAI MCP → Refresh tools` (13), **jedino** `get_synthetic_delivery_integrity` (read-only). Ne pokretati nikakav write/retry. Svaku neusaglašenost posebno dijagnostikovati bez baze ili konfig promena. Koristiti `V1110_START_HERE_SR.md` i `docs/V1110_SYNTHETIC_DELIVERY_INTEGRITY_SR.md`.
+
+---
+
+# ISTORIJA / STARIJI DOSIJE (datumi i statusi iz tih delova mogu biti zastareli)
+
 # GarminAI Public — KANONSKI DOSIJE v1.1.9 (pripremljeno, deployment još nije potvrđen)
 
 **Stanje potvrđeno od korisnika pre ovog paketa:** v1.1.8, četiri stvarno izvršena sintetička MCP recovery testa PASS, završni status `ACKED_SYNTHETIC`, D1 brojač pokušaja 3. Render operator flag `GARMINAI_EDGE_RECOVERY_STAGING_ENABLED` korisnik je vratio na `0`. **v1.1.9 je pripremljen i lokalno testiran, ali nije još instaliran na Render ili potvrđen u ChatGPT MCP-u.**

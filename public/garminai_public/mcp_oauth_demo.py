@@ -151,3 +151,16 @@ def run_synthetic_delivery_safe_retry(confirmation: str, ctx: Context) -> dict:
     """
     from .garmin_delivery_observability_v119 import manual_retry_from_context
     return manual_retry_from_context(ctx, confirmation)
+
+
+@staging_mcp.tool()
+def get_synthetic_delivery_integrity(ctx: Context) -> dict:
+    """Independently READ ONLY compare ONE known fictional D1 receipt with Neon.
+
+    Authenticated subject only. Uses Neon RLS and a read-only transaction to
+    check the fixed v1.1.8 synthetic row, never scans real Garmin activities.
+    Returns only coarse integrity states; no IDs, payloads, secrets or tokens.
+    No writes, scheduler, live push or AI sharing.
+    """
+    from .garmin_delivery_integrity_v1110 import integrity_from_context
+    return integrity_from_context(ctx)
