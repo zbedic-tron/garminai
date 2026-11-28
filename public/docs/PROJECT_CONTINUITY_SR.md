@@ -1,3 +1,53 @@
+# GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.12
+
+**Datum:** 28. novembar 2026. **Poslednja stvarno potvrđena cloud etapa: v1.1.11 — PASS.** **v1.1.12 je lokalno kompletiran i testiran, NIJE deployovan niti pozivan kroz stvarni MCP** u trenutku pakovanja. Čitati ovaj prvi deo; stari istorijski dosije ispod sadrži ranije datume i tadašnje statuse koji više nisu aktuelni.
+
+## 1. Potvrđeno stanje do 28.11.2026.
+
+- **v1.1.7:** Stvarni Cloudflare D1 → Neon sintetički MCP tok `PASS`, ACK nakon Neon commita, idempotentnost. Garmin real push nije uključen.
+- **v1.1.8:** 4 sintetička scenarija `SIMULATE_RENDER_DELAY`, `SIMULATE_NEON_UNAVAILABLE`, `SIMULATE_D1_ACK_UNAVAILABLE`, `RECOVER` — svi `PASS`; D1 završio `ACKED_SYNTHETIC`, 3 claim pokušaja.
+- **v1.1.9:** Privatni `get_synthetic_delivery_observability` read-only `PASS`, potvrđen `ACKED_SYNTHETIC`, 3 pokušaja. Nije nezavisno čitao Neon.
+- **v1.1.10:** Privatni `get_synthetic_delivery_integrity` read-only: `status=VERIFIED_ACKED`, `neon_receipt_state=MATCHED`, `neon_independently_queried=true`, `receipt_consistent=true`, `attention=NONE`. Ovo proverava fiksni **v1.1.8** sintetički događaj u Neonu pomoću postojećeg `garminai_app` i FORCE RLS.
+- **v1.1.11:** Korisnik je izvršio Cloudflare `Install-Monitor-V1111.ps1 -Deploy`; terminal: `PASS: Existing synthetic Cloudflare Worker upgraded with v1.1.11 monitor. BRIDGE_TOKEN and LAB_TOKEN: UNCHANGED; existing D1 preserved.` Render verzija `1.1.11`. Privatni MCP read-only: prvobitno `NOT_STARTED`. Nakon posebnog odobrenja operator flag=1, **sva 4** sintetička scenarija `SEED_PENDING`, `SIMULATE_NEON_UNAVAILABLE`, `SIMULATE_ACK_UNAVAILABLE`, `RECOVER` vratila su očekivane rezultate, oporavak `PASS`, `neon_duplicate_prevented=true`, `d1_acknowledged=true`, D1 završio `ACKED_SYNTHETIC`, `d1_claim_attempts=3`, `remaining_attempts=1`, istorija kodova sim grešaka, `attention=NONE`. Korisnik je zatim vratio Render testni flag i uradio Refresh tools; naknadni **read-only** MCP ponovo potvrdio isti D1 status. **Nismo nezavisno uradili Neon SELECT za v1.1.11 monitor fixture**; njegov Neon commit potvrdio je operativni MCP `RECOVER` rezultat.
+- Ne prikazivati v1.1.11 kao da još nije deployovan: istorijski dosije ispod ima zastareli datum-status. **Trenutni potvrđeni kraj je v1.1.11.**
+
+## 2. Šta je novo u v1.1.12 (samo lokalno testirano)
+
+**Synthetic Delivery Operational Readiness** = strogo read-only operativna kontrolna lista za fiktivne uzorke. `garminai_public/garmin_operational_readiness_v1112.py`:
+
+- Nova javna konfiguraciona GET ruta `/garmin/ingress/operational-readiness` (bez D1/Neon upita i korisničkih detalja), `/healthz` vraća `1.1.12`.
+- Novi **16. MCP alat** `get_synthetic_operational_readiness`, bez argumenata, zahteva verifikovani Neon/OAuth principal; samo read-only pozivi ka postojećim proverama `integrity_for_principal` i `monitor_for_principal`. Ne izvodi `seed`, `claim`, `ack`, `fail`, retry, Garmin API pozive niti menja baze.
+- Preporučeni rezultat *ukoliko je postojeće stanje ostalo isto*: `operational_state=SYNTHETIC_BASELINE_VERIFIED`, `previous_recovery_fixture_integrity=VERIFIED_ACKED`, `previous_recovery_neon_independently_queried=true`, `monitor_fixture_d1_delivery=ACKED_SYNTHETIC`, `monitor_neon_independently_queried=false`, `production_readiness=BLOCKED`, `private_live_beta_authorized=false`. **Nije potvrđeno dok se ne pozove stvarni MCP v1.1.12.**
+- Sintetički „verified“ proverava DVA RAZLIČITA primerka. **Ne tvrdi** da je Neon provera v1.1.8 automatski verifikovala v1.1.11 monitor red. `SYNTHETIC_BASELINE_VERIFIED` nije globalni queue/SLA status, live sender autentifikacija ili dozvola za AI deljenje.
+- Kontroliše `GARMINAI_PUSH_REHEARSAL_STAGING_ENABLED`, `GARMINAI_EDGE_BRIDGE_STAGING_ENABLED`, `GARMINAI_EDGE_RECOVERY_STAGING_ENABLED`, `GARMINAI_EDGE_RELIABILITY_STAGING_ENABLED`, `GARMINAI_EDGE_MONITOR_STAGING_ENABLED`: svi moraju biti `0` ili nepostojeći; takođe odsustvo legacy `GARMINAI_GARMIN_PUSH_ENABLED` zahteva. U suprotnom privatni audit neće kontaktirati daljinske servise; vraća `OPERATOR_CONFIG_REVIEW_REQUIRED`. Nepoznata ili kontradiktorna D1/Neon stanja daju `INDETERMINATE`/`REVIEW_REQUIRED`, nikad lažni `PASS`.
+- Svaki odgovor čuva `production_readiness=BLOCKED`, `private_live_beta_authorized=false`, Garmin push, aktivnosti, AI i automatski retry isključene. Četiri postojeća produkciona blokatora iz v1.1.4 ostaju nepromenjena.
+- **Nema** Cloudflare Worker/Neon/D1 migracija, novih resursa, promena tokena ili Render Environment zahteva; samo diff ZIP u postojeći GitHub → Render deploy → Refresh tools.
+
+**Lokalni testovi:** 309 Python testova / 123 podtesta, 59 Edge Node testova, 63 OAuth/browser simulacije (7+8+31+17). Python `mcp` paket nije dostupan u lokalnoj proveri, pa nije testiran kompletan ASGI/MCP runtime. Nema obavljenog stvarnog v1.1.12 cloud testa.
+
+## 3. Tačan sledeći korak
+
+1. Korisnik raspakuje **samo v1.1.12 diff ZIP** sa putanjama `public/...`, prekopira menjane fajlove preko postojećeg GitHub `zbedic-tron/garminai` projekta i napravi commit. Budžet 0 EUR. Ne šaljati poverljive konfiguracije.
+2. Render Free health `https://garminai-public-demo.onrender.com/healthz` → version 1.1.12. Konfiguracija `https://garminai-public-demo.onrender.com/garmin/ingress/operational-readiness` → mode `SYNTHETIC_OPERATIONAL_CONFIG_READ_ONLY`, `production_readiness=BLOCKED`, `operator_synthetic_test_flags_disabled=true` ako su test flagovi isključeni.
+3. ChatGPT GarminAI MCP → Refresh tools (**16**). Pozvati **samo** `get_synthetic_operational_readiness`. Kopirati rezultat koji ne sadrži secrets ili ID-ove. Ako `REVIEW_REQUIRED` / `INDETERMINATE`, prvo dijagnostikovati, bez novih write operacija.
+4. Ni jedan drugi korak nije potreban: **NE** instalirati Cloudflare, ponavljati D1/Neon migracije, setovati flags na 1, izvršavati sintetičke write/retry ili menjati Garmin Endpoint Configuration.
+
+## 4. Trajna pravila i live prepreke
+
+- **0 € dodatnih troškova**, samo Render Free + Cloudflare Workers Free D1 + Neon free; STOP pre bilo kakvog zahteva za karticu, upgrade ili prekomerne potrošnje.
+- Nema stvarnih Garmin aktivnosti u MCP/ChatGPT niti AI deljenja; Garmin push Endpoint Configuration nije aktiviran, stvarni `/garmin/push/*` odgovara 503. Auth za realnog pošiljaoca, cold-start/rok prijema, trajni ACK za live push i ugovorna AI/third-party pravila nisu rešeni. Nijedan sintetički PASS ne otklanja ove prepreke.
+- `GARMINAI_EDGE_BRIDGE_TOKEN`, `LAB_TOKEN`, `DATABASE_URL`, Neon `garminai_app` FORCE RLS, `wrangler.toml`, OAuth link i zasebni privatni plugin ostaju nepromenjeni. Nikad ih ne slati kroz chat, ZIP ili javni URL.
+- Diferencijalni ZIP <100 fajlova. Korisnik želi gotov paket, ne ručno krpljenje izvornog koda.
+- Budući razvoj: nezavisna provera integriteta v1.1.11 Neon fixture, kontrola produkcione Garmin sender autentičnosti uz dozvolu i koncept pouzdane background isporuke **odvojeno**; ne improvizovati live push.
+
+## 5. Dokumentacija i status istorije
+
+Ovaj fajl je kanonski zapis; više detalja u `public/docs/V1112_OPERATIONAL_READINESS_SR.md` i korenskom `V1112_START_HERE_SR.md`. Istorijski v1.1.11 dosije ispod je sačuvan radi sledljivosti; **njegove stare tvrdnje o nepotvrđenom deploymentu su prevaziđene**.
+
+---
+
+# ISTORIJA DO v1.1.11 (zadržano, pojedini statusi su zastareli)
+
 # GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.11
 
 **Datum pripreme:** 28. novembar 2026. **Poslednje stvarno potvrđeno stanje u korisnikovom Render/Cloudflare/Neon okruženju: v1.1.10 PASS.** v1.1.11 je **pripremljen, lokalno testiran i zapakovan**, ali **NIJE deployovan** niti je bilo stvarnih udaljenih v1.1.11 operacija. Ne tvrdimo drugačije.

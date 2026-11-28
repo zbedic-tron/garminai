@@ -236,3 +236,14 @@ Read-only status `/garmin/ingress/edge-lab` and **offline** Cloudflare Workers +
 synthetic-only reference under `edge_lab_v115/`. NO real Garmin ingress, NO
 external deployment, NO Neon migration, NO AI sharing and NO extra spend.
 See `docs/V115_EDGE_SYNTHETIC_D1_LAB_SR.md`.
+
+
+## v1.1.12 — read-only synthetic operational readiness
+
+Adds private `get_synthetic_operational_readiness` (16th authenticated MCP tool),
+combining the DISTINCT v1.1.8 D1/independently-read Neon receipt and v1.1.11
+D1 monitor status with a strict operator-flag check. Public configuration-only
+`GET /garmin/ingress/operational-readiness` never reads user data. No new
+Cloudflare/D1/Neon migrations, no retries or Garmin push.
+**SYNTHETIC_BASELINE_VERIFIED is NOT live production approval.** See
+`docs/V1112_OPERATIONAL_READINESS_SR.md`.

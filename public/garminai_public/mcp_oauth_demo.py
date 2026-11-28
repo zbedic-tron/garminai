@@ -188,3 +188,16 @@ def run_synthetic_delivery_monitor_scenario(confirmation: str, scenario: str, ct
     """
     from .garmin_delivery_monitor_v1111 import scenario_from_context
     return scenario_from_context(ctx, confirmation, scenario)
+
+
+@staging_mcp.tool()
+def get_synthetic_operational_readiness(ctx: Context) -> dict:
+    """READ ONLY v1.1.12 operational checklist for the authenticated subject.
+
+    Separately checks the earlier fictional v1.1.8 D1+Neon RLS receipt and
+    v1.1.11 D1-only monitor, plus disabled synthetic operator flags. No writes,
+    no real Garmin Activity API, no live push, no production authorization.
+    A synthetic PASS is NEVER a Garmin sender/contract/deadline approval.
+    """
+    from .garmin_operational_readiness_v1112 import operational_from_context
+    return operational_from_context(ctx)

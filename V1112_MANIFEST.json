@@ -1,0 +1,37 @@
+{
+  "name": "GarminAI Public v1.1.12 — Synthetic Operational Readiness",
+  "version": "1.1.12",
+  "kind": "DIFFERENTIAL_ZIP",
+  "based_on": "GarminAI Public v1.1.11 (confirmed staging PASS)",
+  "packaged_at_date": "2026-11-28",
+  "scope": "READ_ONLY_SYNTHETIC_CONFIGURATION_AND_PRIVATE_AUDIT",
+  "new_cloudflare_worker_deploy": false,
+  "new_d1_migration": false,
+  "new_neon_migration": false,
+  "garmin_live_push_enabled": false,
+  "real_garmin_activities_used": false,
+  "ai_sharing_enabled": false,
+  "additional_cost_budget_eur": 0,
+  "files": {
+    "public/README.md": "3353c3e77e0b16ddce1131000e9db8eb5bd23a4c4edc9c97fe5a24647aa26c91",
+    "public/docs/PROJECT_CONTINUITY_SR.md": "e831a4d19fa757daa885a523ecaea0e1cab64e7211eeae180ed89779e37ccca2",
+    "public/docs/V1112_OPERATIONAL_READINESS_SR.md": "c15121ecfa32dacae899d16128e9db8bb0ee6e146104c5d82027e87fa0669ec8",
+    "public/garminai_public/http_server.py": "d8bef9f19bf1f082bb5343eb3cde8cf9cba5b8449ffe4db2f83ec712302ca747",
+    "public/garminai_public/mcp_oauth_demo.py": "8b260832185ec85feeeb70e5f2e76ba5a5d3d2bfa3fc941623bf5e0f81cdf345",
+    "public/garminai_public/garmin_operational_readiness_v1112.py": "695fc6b6e8f7a3b47f080272ef567ceb6d747b42cbd58c23aff6c82c646d70e4",
+    "public/tests/test_garmin_operational_readiness_v1112.py": "da17c0c8a621b2b81a4562c5010056d102e6104ae709ecf14090d8c7d6dc0cda",
+    "public/tests/test_auth_staging_v0843.py": "624ab5c66cc302d7acae963f94b638461d1de7b7c828838642edb5c806d75a5f",
+    "public/tests/test_garmin_edge_lab_v115.py": "a1dc209be721b620954dde5502719a1af1609bfef941810cf46d880ab3ec019d",
+    "public/tests/test_neon_auth_v083.py": "3df2cdc4d6544de5af345ccb1e9aefe978d3018bf4eccd07c0f3ceb2b598359e",
+    "public/tests/test_oauth_ui_v086.py": "c22160ddfa00011d37b5665cbf644ea4b56fa9b0ee32edbf7437f64ab57dac5a",
+    "public/tests/test_mcp_stabilization_v092.py": "65e8cb620a215e920b91ac1989a66fa3adac43c1957039349d6f5a7fd11a835f",
+    "V1112_START_HERE_SR.md": "49a6857974f61552bea862c18c81380acd7f4020854f51d7d108a2f48aff6b3f"
+  },
+  "local_tests": {
+    "python_pass": 309,
+    "python_subtests_pass": 123,
+    "edge_js_pass": 59,
+    "browser_simulations_pass": 63
+  },
+  "deployment_status": "NOT_DEPLOYED_OR_LIVE_TESTED_V1112"
+}
