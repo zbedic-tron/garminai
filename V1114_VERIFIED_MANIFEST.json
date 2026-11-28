@@ -1,0 +1,33 @@
+{
+  "project": "GarminAI Public",
+  "date": "2026-11-28",
+  "verified_cloud_version": "1.1.14",
+  "verification_scope": "RENDER_PUBLIC_READ_ONLY_AND_USER_REPORTED_AUTHENTICATED_MCP",
+  "github_commit": "489c4f58249fe65e5bcc8d933aab5456cedd5d7f",
+  "ci_run_id": 46141726718,
+  "ci_status": "SUCCESS",
+  "ci_counts": {
+    "python_pass": 347,
+    "python_subtests_pass": 160,
+    "edge_node_pass": 48,
+    "oauth_browser_pass": 63
+  },
+  "healthz_version": "1.1.14",
+  "audit_route": "GET /garmin/ingress/sender-evidence",
+  "mcp_tool": "get_garmin_sender_evidence_contract",
+  "mcp_tool_count": 18,
+  "mcp_new_tool_called_in_separate_chat": true,
+  "independent_neon_audit_for_v1114": false,
+  "evidence_gates_verified": 0,
+  "evidence_gates_total": 6,
+  "production_readiness": "BLOCKED",
+  "garmin_push_enabled": false,
+  "real_garmin_activities_used": false,
+  "ai_data_sharing_enabled": false,
+  "automatic_retry_enabled": false,
+  "cloudflare_worker_scope": "SYNTHETIC_ONLY",
+  "next_version": "1.1.15",
+  "next_status": "PLAN_ONLY",
+  "next_focus": "OFFLINE_DURABLE_ACK_PRECONDITIONS_LAB",
+  "policy": "FREE_ONLY_0EUR; NO_LIVE_GARMIN; NO_REAL_ACTIVITIES; DIFFERENTIAL_ZIP_UNDER_100_FILES"
+}
