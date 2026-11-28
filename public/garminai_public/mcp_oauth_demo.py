@@ -236,3 +236,14 @@ def get_synthetic_ack_preconditions_lab(ctx: Context) -> dict:
     """
     from .garmin_ack_lab_v1115 import ack_lab_from_context
     return ack_lab_from_context(ctx)
+
+
+@staging_mcp.tool()
+def get_synthetic_ingress_threat_model(ctx: Context) -> dict:
+    """READ ONLY v1.1.16 trusted ingress spoofing threat model, fictional cases.
+
+    Requires authenticated subject. Does not parse real headers, verify Garmin
+    senders, read/write Neon/D1, accept webhook payloads or enable live push.
+    """
+    from .garmin_ingress_threat_model_v1116 import threat_model_from_context
+    return threat_model_from_context(ctx)

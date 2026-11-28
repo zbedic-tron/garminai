@@ -1,4 +1,4 @@
-name: GarminAI v1.1.15 offline regression
+name: GarminAI v1.1.16 offline regression
 on:
   pull_request:
     branches: [main]
