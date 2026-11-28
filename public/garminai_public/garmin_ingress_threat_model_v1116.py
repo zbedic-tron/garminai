@@ -69,7 +69,7 @@ CASES: dict[str, FakeCase] = {
                                            expected_proxy_headers=True),
     "IPV6_TEST_NET_MATCH": FakeCase(("2001:db8::44", 443), (), MATCH_NOT_AUTH,
                                     expected_cidr_match=True),
-    "IPV6_TEST_NET_MISS": FakeCase(("2001:db8:1::44", 443), (), NO_MATCH),
+    "IPV6_LOOPBACK_MISS": FakeCase(("::1", 443), (), NO_MATCH),
     "MISSING_SOCKET_PEER": FakeCase(None, (), INVALID_PEER),
     "INVALID_SOCKET_PEER": FakeCase(("synthetic.invalid", 1234), (), INVALID_PEER),
     "EMPTY_PEER_TUPLE": FakeCase((), (), INVALID_PEER),

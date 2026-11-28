@@ -104,7 +104,7 @@ class TestSyntheticIngressThreatModel(unittest.TestCase):
 
     def test_only_documentation_ranges_embedded(self):
         self.assertEqual(REFERENCE_TEST_NETS, ("192.0.2.0/24", "2001:db8::/32"))
-        self.assertFalse(run_fake_ingress_case("IPV6_TEST_NET_MISS")["socket_cidr_match_only"])
+        self.assertFalse(run_fake_ingress_case("IPV6_LOOPBACK_MISS")["socket_cidr_match_only"])
 
     def test_report_lab_pass_does_not_mean_production_pass(self):
         report = public_threat_model_report()
