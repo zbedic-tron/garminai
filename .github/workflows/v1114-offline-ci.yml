@@ -21,7 +21,7 @@ jobs:
       - name: Install existing Python dependencies
         working-directory: public
         run: python -m pip install --disable-pip-version-check -r requirements.txt pytest
-      - name: Full Python unittest regression (offline fixtures only)
+      - name: Full Python pytest regression (offline fixtures only)
         working-directory: public
         env:
           GARMINAI_DB_CHECK_ON_START: '0'
