@@ -1,0 +1,22 @@
+{
+  "project": "GarminAI Public",
+  "version": "1.1.15",
+  "status": "REVIEW_BRANCH_CODE_NOT_CLOUD_VERIFIED",
+  "last_cloud_mcp_verified": "1.1.14",
+  "date": "2026-11-28",
+  "lab_scenarios": 14,
+  "lab_clock_cutoff_ticks": 12,
+  "clock_is_real_garmin_sla": false,
+  "mcp_tool": "get_synthetic_ack_preconditions_lab",
+  "mcp_tool_count_expected": 19,
+  "public_route": "GET /garmin/ingress/ack-lab",
+  "production_readiness": "BLOCKED",
+  "sender_evidence_gates_verified": 0,
+  "real_garmin_push": false,
+  "real_activities": false,
+  "ai_data_sharing": false,
+  "automatic_retry": false,
+  "neon_migration": false,
+  "cloudflare_deploy": false,
+  "added_cost_eur": 0
+}

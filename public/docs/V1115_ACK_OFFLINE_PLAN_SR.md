@@ -1,6 +1,6 @@
 # GarminAI Public v1.1.15 — Offline Durable ACK Preconditions Lab (PLAN)
 
-**Status:** PLAN, nije implementiran/deployovan. Polazna tačka: cloud/MCP v1.1.14 potvrđen u read-only obimu. Garmin produkciona spremnost i dalje BLOCKED.
+**Status:** Kod implementiran na preglednoj grani, nije cloud deployovan; CI rezultate proveriti zasebno. Polazna tačka: cloud/MCP v1.1.14 potvrđen u read-only obimu. Garmin produkciona spremnost i dalje BLOCKED.
 
 ## Cilj
 

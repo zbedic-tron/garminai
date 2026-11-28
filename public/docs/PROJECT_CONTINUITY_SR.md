@@ -1,3 +1,25 @@
+# GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.15 (KOD NA PREGLEDNOJ GRANI, NIJE DEPLOYOVAN)
+
+**28.11.2026** — Poslednja cloud/MCP potvrđena verzija je **v1.1.14**, u read-only obimu. Produkcioni Garmin prijem `BLOCKED`. v1.1.15 nije potvrđen na Renderu ili MCP-u.
+
+## Novi v1.1.15 Offline Durable ACK Preconditions Lab
+
+- `garmin_ack_lab_v1115.py`: 14 determinističkih sintetičkih scenarija sa izolovanim MockD1 skladištem, sha256 digestom i logičkim cutoff-om od 12 izmišljenih tick-ova. To nije zvaničan Garmin rok niti realan DB durability test.
+- Sintetički testovi proveravaju pozitivni ACK kandidat SAMO posle mock commit + odgovarajućeg readbacka + ispunjenog logičkog cutoff-a; idempotentnost; konflikt digesta; odsustvo sender/owner/payload preduslova; rollback; commit failure; readback fail; simulated timeout pre i posle commita.
+- Javna GET ruta `/garmin/ingress/ack-lab` i 19. autentifikovani MCP `get_synthetic_ack_preconditions_lab` izračunavaju samo in-memory rezultat, bez upisa ili mreže. Sedam Garmin push POST ruta ostaju blokirane (503).
+- Nema novih Neona, Cloudflare, D1 migracija ili deploya, tajni, env promena, stvarnih Garmin aktivnosti, AI deljenja ili auto retry-ja.
+- Svih šest Garmin sender evidence kapija ostaje `PENDING`. Nikakav laboratorijski PASS ne dozvoljava stvarni Garmin push.
+
+## Kriterijumi verifikacije
+
+GitHub Actions full Python + Edge + OAuth testovi moraju biti PASS pre spajanja. Nakon odobrenog merge-a: Render `/healthz` 1.1.15, `/garmin/ingress/ack-lab` `LAB_PASS`, 14/14; potom ChatGPT Refresh tools i 19. MCP read-only poziv. Cloud status ostaje `BLOCKED`.
+
+**Stalna pravila:** 0 EUR novih troškova, diferencijalni ZIP <100 fajlova, bez real Garmin push/aktivnosti i AI deljenja.
+
+---
+
+## Istorijski dosije v1.1.14 i ranije (statusi unutar njega su istorijski)
+
 # GarminAI Public — KANONSKI PROJEKTNI DOSIJE v1.1.14 (CLOUD + MCP POTVRĐENO)
 
 **28.11.2026 — Poslednja cloud/MCP potvrđena verzija: v1.1.14, samo u READ-ONLY obimu.** Produkcioni Garmin prijem: `BLOCKED`. Svi prethodni istorijski statusi ispod važe samo za vreme kada su pisani.

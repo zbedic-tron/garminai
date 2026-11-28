@@ -224,3 +224,15 @@ def get_garmin_sender_evidence_contract(ctx: Context) -> dict:
     """
     from .garmin_sender_evidence_v1114 import evidence_from_context
     return evidence_from_context(ctx)
+
+
+@staging_mcp.tool()
+def get_synthetic_ack_preconditions_lab(ctx: Context) -> dict:
+    """READ ONLY v1.1.15 fixed synthetic durable ACK preconditions lab.
+
+    Uses in-memory fictional events only. No Neon, D1, Garmin, network,
+    live webhook, real activity, secrets, mutation or production ACK.
+    Requires existing authenticated MCP identity.
+    """
+    from .garmin_ack_lab_v1115 import ack_lab_from_context
+    return ack_lab_from_context(ctx)
