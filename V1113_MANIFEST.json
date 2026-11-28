@@ -1,0 +1,31 @@
+{
+  "version": "1.1.13",
+  "mode": "READ_ONLY_SENDER_TRUST_AUDIT",
+  "based_on": "v1.1.12 SYNTHETIC_BASELINE_VERIFIED (cloud confirmed)",
+  "cloud_deployed": false,
+  "real_garmin_push_enabled": false,
+  "cloudflare_worker_deploy_required": false,
+  "neon_migration_required": false,
+  "files": {
+    "public/README.md": "1fa94fe5991ae549d6360490f9b09ecc84f135181fa1d438324d24eaaef5cc21",
+    "public/docs/PROJECT_CONTINUITY_SR.md": "2c1883dd42b4de9726763ba045863c3983745e51fda9e37b120e53db861cac35",
+    "public/docs/V1113_SENDER_TRUST_AUDIT_SR.md": "11b8ad78abac9e64fc2a49f4cecbe3ef7b6ca37b0ea24f745bd45c2194057e1d",
+    "public/garminai_public/garmin_sender_trust_v1113.py": "f9e0e4d58c213881ac0c5dcf702a26e66972edfe67146c5d1661bc703abf4e0f",
+    "public/garminai_public/http_server.py": "7e076b2934c3a0928ebddfe7b26d973b4064d71a340c5789b2f0677880f5126f",
+    "public/garminai_public/mcp_oauth_demo.py": "35fa342382d9094c76b6836502d8985e59e896ee69f6ed437f70054390a986d2",
+    "public/tests/test_garmin_sender_trust_v1113.py": "9975d6c6681def28e9ef16b570c57b557521ffa92723aa4fffc6646dc0ffe3da",
+    "public/tests/test_auth_staging_v0843.py": "130e1cc59530c73a1f6f696bbfb3b208f92e380fe82985ae31802e8269ba7e46",
+    "public/tests/test_oauth_ui_v086.py": "fc40ecd1924244d78a62f5e35b352b0efbd1f874f19cae064c5ddb8e77839526",
+    "public/tests/test_neon_auth_v083.py": "547b470f55e8fd647874da80b95cdc4c40b906c5c673a350a34f930ddb76971d",
+    "public/tests/test_garmin_edge_lab_v115.py": "34070032bd615f0d5b9ddd40f28e78e979382a26de95906f7a2b99cf9d560bd8",
+    "public/tests/test_garmin_operational_readiness_v1112.py": "1d73352085ee098a1f52918d66c8373d8a735ab8ef5f174f8c1561986ab053c1",
+    "public/tests/test_mcp_stabilization_v092.py": "639f34694eedd72ea3ceedd90506b7f3ab2c0b750867c27bba9909f9db5a9549",
+    "V1113_START_HERE_SR.md": "d578b9e7479246fec01b749b38f31600d32a47d323740884b2e382dd85a7c107"
+  },
+  "verification": {
+    "python_pytest": 324,
+    "python_subtests": 152,
+    "edge_node": 59,
+    "browser_node": 63
+  }
+}
