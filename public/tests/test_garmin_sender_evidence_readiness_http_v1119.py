@@ -78,7 +78,7 @@ class EvidenceReadinessHTTPTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         http = (root / "garminai_public/http_server.py").read_text(encoding="utf-8")
         mcp = (root / "garminai_public/mcp_oauth_demo.py").read_text(encoding="utf-8")
-        self.assertEqual(http.count('"version":"1.1.19"'), 2)
+        self.assertEqual(http.count('"version":"1.1.20"'), 2)
         self.assertIn('Route("/garmin/ingress/evidence-readiness", public_evidence_readiness_status)', http)
         self.assertIn('def get_garmin_sender_evidence_readiness(ctx: Context)', mcp)
         self.assertIn('return evidence_readiness_from_context(ctx)', mcp)

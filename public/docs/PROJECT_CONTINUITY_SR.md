@@ -1,3 +1,21 @@
+# GarminAI Public — KANONSKI DOSIJE v1.1.20 (LOKALNI DELTA PRIPREMLJEN)
+
+**Datum: 29.11.2026.** Poslednja korisnički potvrđena cloud HTTP verzija je **v1.1.19** (`/healthz` i Evidence Readiness), dok direktni 23. MCP i GitHub Actions za v1.1.19 nisu potvrđeni u ovom razgovoru. **v1.1.20 je tek lokalno pripremljena** i čeka korisnikov ručni upload i cloud/MCP potvrdu.
+
+## v1.1.20 — Cross-Layer Safety Audit
+
+- Tri nezavisna postojeća read-only izveštaja: v1.1.17 ASGI route snapshot, v1.1.18 lokalni AST Release Gate, v1.1.19 offline Evidence Readiness 6/6 PENDING. Nova čista funkcija proverava njihovu doslednost, stroge tipove i redosled kapija; izveštava samo fiksne error code vrednosti.
+- Novi GET `/garmin/ingress/cross-layer-audit` bez prihvata query/body/header ulaza, i novi **24. authenticated MCP** `get_garmin_cross_layer_safety_audit`. Ne čita Garmin podatke, Neon, D1, Cloudflare; ne upisuje ništa.
+- Očekivano `CROSS_LAYER_CONSISTENT` uz tri uspešne interne provere; kod drifta `CROSS_LAYER_DRIFT_REVIEW_REQUIRED`. U oba slučaja `production_readiness=BLOCKED`, `evidence_gates_verified=0`, `live_garmin_push_enabled=false`. **Ovo nije dokaz stvarnog Garmin sender auth-a.**
+- Lokalna regresija: 459 Python PASS, 421 subtest PASS (unutar Python), 48 Edge PASS i 63 OAuth/browser PASS. Sedam Python testova nije izvršeno zbog nedostajućeg `mcp` paketa u lokalnom okruženju; puni GitHub CI nije potvrđen.
+- Od korisnika: bez automatskog pristupa GitHub-u, isključivo ručni upload sadržaja diferencijalnog ZIP-a sa istim putanjama, zatim Render `/healthz` v1.1.20, nova dijagnostika, Refresh tools i read-only MCP poziv. 0 EUR dodatnih troškova.
+
+**Naredna prepreka:** `OFFICIAL_GARMIN_SENDER_SPEC_REQUIRED`. Bez live Garmin push-a, novih migracija, env promena, stvarnih aktivnosti, AI sharing ili auto retry. Priloženi kontinuitet `V1120_CONTINUITY_SR.md` i `V1120_MANIFEST.json` omogućavaju prelazak u drugi thread.
+
+---
+
+## Istorijski dosije do v1.1.19 (stare statusne oznake važe samo za vreme njihovog pisanja)
+
 # GarminAI Public — KANONSKI DOSIJE v1.1.19 (OFFLINE DELTA PRIPREMLJEN; CLOUD ČEKA RUČNI UPLOAD)
 
 **Datum:** 29.11.2026. **Poslednja potvrđena cloud/MCP verzija: v1.1.18**, po korisnikovom prikazanom Render `/healthz` i `release-gate` odgovoru, i njegovom izveštaju da je 22. MCP alat uspešno pozvan u drugom razgovoru. `STATIC_GATE_PASS`, `0/6`, `production_readiness=BLOCKED`. Novi v1.1.19 nije još deployovan niti direktno MCP potvrđen.

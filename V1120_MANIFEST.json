@@ -1,0 +1,212 @@
+{
+  "project": "GarminAI Public",
+  "version": "1.1.20",
+  "release_title": "Cross-Layer Safety Audit — Offline Consistency Sentinel",
+  "created_date": "2026-11-29",
+  "base_version": "1.1.19",
+  "delivery": "manual GitHub web upload of extracted delta contents; never upload ZIP as one repository file",
+  "source_basis": "locally reconstructed v1.1.19 from user-provided garminai-main.zip plus v1.1.18 and v1.1.19 prior delta packages; v1.1.19 delta bytes verified",
+  "assistant_access_to_github": false,
+  "github_changes_performed": false,
+  "network_deployment_performed": false,
+  "cloud_http_verified": false,
+  "cloud_mcp_verified": false,
+  "github_ci_verified": false,
+  "last_confirmed_cloud_http_version": "1.1.19",
+  "last_confirmed_direct_mcp_version": "1.1.18",
+  "v1119_new_mcp_tool_confirmed_in_this_conversation": false,
+  "expected_mcp_tools_after_refresh": 24,
+  "new_mcp_tool": "get_garmin_cross_layer_safety_audit",
+  "expected_http_health_version": "1.1.20",
+  "expected_new_http_route": "/garmin/ingress/cross-layer-audit",
+  "expected_cross_layer_status": "CROSS_LAYER_CONSISTENT",
+  "reviewed_offline_layers": {
+    "lockdown": "1.1.17",
+    "release_gate": "1.1.18",
+    "evidence_readiness": "1.1.19"
+  },
+  "expected_existing_push_routes": 7,
+  "official_partner_sender_spec_verified": false,
+  "production_readiness": "BLOCKED",
+  "sender_evidence_gates_verified": 0,
+  "sender_evidence_gates_total": 6,
+  "live_push_enabled": false,
+  "real_garmin_activities_used": false,
+  "ai_data_sharing_enabled": false,
+  "automatic_retry_enabled": false,
+  "new_neon_migration_required": false,
+  "new_cloudflare_worker_deploy_required": false,
+  "new_render_env_change_required": false,
+  "extra_cost_eur": 0,
+  "local_test_results": {
+    "python_passed": 459,
+    "python_failed_only_missing_mcp_dependency": 7,
+    "python_subtests_passed": 421,
+    "edge_passed": 48,
+    "browser_passed": 63,
+    "synthetic_negative_cases": 30,
+    "source_gate_status": "STATIC_GATE_PASS",
+    "cross_layer_synthetic_status": "CROSS_LAYER_CONSISTENT"
+  },
+  "limitations": [
+    "No installed mcp dependency in local Python environment, so 7 existing integration tests were not executed",
+    "Full GitHub Actions CI must be checked by user",
+    "No live HTTP to Garmin, no sender authentication, no official partner evidence received",
+    "Reports are consistency of local sources and in-process metadata only",
+    "Version of previous diagnostic modules remain v1.1.17, v1.1.18 and v1.1.19"
+  ],
+  "delta_file_count_excluding_this_manifest": 25,
+  "delta_file_count_including_manifest": 26,
+  "files": [
+    {
+      "path": ".github/workflows/v1114-offline-ci.yml",
+      "change": "modified",
+      "bytes": 1653,
+      "sha256": "a145562b579ac1af3b13c02f51087f45af97aaacc1535276b2021148856fe7bc"
+    },
+    {
+      "path": "V1120_CONTINUITY_SR.md",
+      "change": "added",
+      "bytes": 2989,
+      "sha256": "d6de8199b67eed74da06f97c857146948eaadeaee521787c7361aa669726defd"
+    },
+    {
+      "path": "V1120_LOCAL_VALIDATION_SR.md",
+      "change": "added",
+      "bytes": 1521,
+      "sha256": "e298dfcd9f6f08ed188921e04fb4a70e3dc71408b60d9363f4d939fcf3636547"
+    },
+    {
+      "path": "V1120_START_HERE_SR.md",
+      "change": "added",
+      "bytes": 2946,
+      "sha256": "2f029366f80aaf8cee699677c7a59f19f13d08359ca2b7501ef7431dbf1ecfe5"
+    },
+    {
+      "path": "public/docs/PROJECT_CONTINUITY_SR.md",
+      "change": "modified",
+      "bytes": 63098,
+      "sha256": "3a1455abb1a87b7ca570bb033536190bca72e4ee5709857d1ad1f15fca43eb11"
+    },
+    {
+      "path": "public/docs/V1120_CROSS_LAYER_SAFETY_AUDIT_SR.md",
+      "change": "added",
+      "bytes": 2736,
+      "sha256": "9f6ee4b2f57ff7912ab05f4f3af3fa35f88c62984055749d2da3110b534b7fa3"
+    },
+    {
+      "path": "public/garminai_public/garmin_cross_layer_audit_http_v1120.py",
+      "change": "added",
+      "bytes": 2692,
+      "sha256": "f00db2a42016a5315419af9c38e8928d6a4045fa4c5f60fa81a6ef68c8c26dbb"
+    },
+    {
+      "path": "public/garminai_public/garmin_cross_layer_audit_v1120.py",
+      "change": "added",
+      "bytes": 7088,
+      "sha256": "2adbfefe4461354ccbb980b404554377196a0fa036f96aa0469c8a98f06dcc95"
+    },
+    {
+      "path": "public/garminai_public/http_server.py",
+      "change": "modified",
+      "bytes": 9193,
+      "sha256": "026166a1ca796257b0e5163fc625a0db30c966acef416d2254486b4959742a4f"
+    },
+    {
+      "path": "public/garminai_public/mcp_oauth_demo.py",
+      "change": "modified",
+      "bytes": 12539,
+      "sha256": "885388edbbd0f79dbbccc3cbc44ae2560c9c11787108ef2334890fa43ee8cbc9"
+    },
+    {
+      "path": "public/tests/test_auth_staging_v0843.py",
+      "change": "modified",
+      "bytes": 1491,
+      "sha256": "b246764a8f2bc245c32e5ee775ca13b9d4bc5bd11fb5ed95819954e4da24c79e"
+    },
+    {
+      "path": "public/tests/test_garmin_ack_lab_v1115.py",
+      "change": "modified",
+      "bytes": 9083,
+      "sha256": "7efa544f0feac2bd3de14cfa6365a9a55d45d592235b63dbf930e2f56f4d68c7"
+    },
+    {
+      "path": "public/tests/test_garmin_cross_layer_audit_http_v1120.py",
+      "change": "added",
+      "bytes": 5423,
+      "sha256": "dcacab2e19cb5da0a37a8ce46cf83c153c3621a842c61cd934f4ca5be5c07bb6"
+    },
+    {
+      "path": "public/tests/test_garmin_cross_layer_audit_v1120.py",
+      "change": "added",
+      "bytes": 8973,
+      "sha256": "1c16f8a6cd130098579db9e6fdd671ab75a81b1bec2665e6e54dff53476c18ce"
+    },
+    {
+      "path": "public/tests/test_garmin_edge_lab_v115.py",
+      "change": "modified",
+      "bytes": 3571,
+      "sha256": "ebfba06cc0f017951acaa0ea967a45c5946d3e850b4e108595ee0f40a215b135"
+    },
+    {
+      "path": "public/tests/test_garmin_ingress_threat_model_v1116.py",
+      "change": "modified",
+      "bytes": 12846,
+      "sha256": "689d113495f2c0be13ec83e7e95f8b1a93f2889528af21c95cb2cbf1d3bdc1d2"
+    },
+    {
+      "path": "public/tests/test_garmin_operational_readiness_v1112.py",
+      "change": "modified",
+      "bytes": 11409,
+      "sha256": "bdf9ecaaff1a8513273f80e2653a801f6f2bc818c1c93a3ebbb2e7bd20a7c776"
+    },
+    {
+      "path": "public/tests/test_garmin_production_lock_v1117.py",
+      "change": "modified",
+      "bytes": 11390,
+      "sha256": "110a04e608779b9092e5365534cc603e70762910b3c4de24f519d42b19a5c6a5"
+    },
+    {
+      "path": "public/tests/test_garmin_release_gate_http_v1118.py",
+      "change": "modified",
+      "bytes": 5003,
+      "sha256": "e198858018cacf12b4b02b0b5c252057a7e1c31a5fed6d524927d5ec729a598b"
+    },
+    {
+      "path": "public/tests/test_garmin_sender_evidence_readiness_http_v1119.py",
+      "change": "modified",
+      "bytes": 5124,
+      "sha256": "0ce8f0f7817bb3c5c54976a54288a2348d6f4737e64328c22b90ed7faf073530"
+    },
+    {
+      "path": "public/tests/test_garmin_sender_evidence_v1114.py",
+      "change": "modified",
+      "bytes": 7926,
+      "sha256": "8f15bd189b57fbff5272a66ef1e09e6613e1dd99552b93dc33962e1619fc3c24"
+    },
+    {
+      "path": "public/tests/test_garmin_sender_trust_v1113.py",
+      "change": "modified",
+      "bytes": 9423,
+      "sha256": "793f91ea7377844d4463080485581fd63db015a2d05434cba163273aceec3110"
+    },
+    {
+      "path": "public/tests/test_mcp_stabilization_v092.py",
+      "change": "modified",
+      "bytes": 10902,
+      "sha256": "4ed6d1a33fd1a5a7ce742b32fb5566b922e8711cdf80eb8acec53f9a82564a31"
+    },
+    {
+      "path": "public/tests/test_neon_auth_v083.py",
+      "change": "modified",
+      "bytes": 3353,
+      "sha256": "535e67c581a3de3248360f3e150f728fbca3985683354f22d1f7a913c07412dc"
+    },
+    {
+      "path": "public/tests/test_oauth_ui_v086.py",
+      "change": "modified",
+      "bytes": 5730,
+      "sha256": "8c5282425901521a70d80847f161fc497e59fd55f6b5cf51db24c1445cea3c86"
+    }
+  ]
+}

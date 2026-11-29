@@ -281,3 +281,14 @@ def get_garmin_sender_evidence_readiness(ctx: Context) -> dict:
     """
     from .garmin_sender_evidence_readiness_http_v1119 import evidence_readiness_from_context
     return evidence_readiness_from_context(ctx)
+
+
+@staging_mcp.tool()
+def get_garmin_cross_layer_safety_audit(ctx: Context) -> dict:
+    """READ ONLY v1.1.20 three-layer Garmin push safety consistency audit.
+
+    No documents, network, real Garmin data or writes. A PASS never
+    authenticates Garmin senders or permits production ingestion.
+    """
+    from .garmin_cross_layer_audit_http_v1120 import cross_layer_audit_from_context
+    return cross_layer_audit_from_context(ctx)
