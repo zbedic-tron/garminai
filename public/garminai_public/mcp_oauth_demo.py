@@ -269,3 +269,15 @@ def get_garmin_release_security_gate(ctx: Context) -> dict:
     """
     from .garmin_release_gate_http_v1118 import release_gate_from_context
     return release_gate_from_context(ctx)
+
+
+@staging_mcp.tool()
+def get_garmin_sender_evidence_readiness(ctx: Context) -> dict:
+    """READ ONLY v1.1.19 official sender evidence-review preflight checklist.
+
+    Requires authenticated MCP principal. Six existing evidence gates remain
+    PENDING (0/6); does not ingest documents, accept claimed approvals,
+    authenticate Garmin senders, or access Garmin, D1, Neon or real activities.
+    """
+    from .garmin_sender_evidence_readiness_http_v1119 import evidence_readiness_from_context
+    return evidence_readiness_from_context(ctx)

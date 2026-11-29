@@ -151,7 +151,7 @@ class TestSenderEvidence(unittest.TestCase):
         mcp = (root / 'garminai_public/mcp_oauth_demo.py').read_text()
         self.assertIn('Route("/garmin/ingress/sender-evidence", public_sender_evidence)', srv)
         self.assertIn('def get_garmin_sender_evidence_contract(ctx: Context)', mcp)
-        self.assertIn('"version":"1.1.18"', srv)
+        self.assertIn('"version":"1.1.19"', srv)
         self.assertIn('Route("/garmin/push/activities", garmin_push_disabled', srv)
 
 

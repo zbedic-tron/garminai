@@ -205,7 +205,7 @@ class TestOperationalReadiness(unittest.TestCase):
         srv=(root/'garminai_public/http_server.py').read_text()
         self.assertIn('def get_synthetic_operational_readiness(ctx: Context)',mcp)
         self.assertIn('Route("/garmin/ingress/operational-readiness", public_operational_readiness)',srv)
-        self.assertIn('"version":"1.1.18"',srv)
+        self.assertIn('"version":"1.1.19"',srv)
         self.assertIn('Route("/garmin/push/activities", garmin_push_disabled',srv)
         self.assertIn('def operational_from_context(ctx)',
                       (root/'garminai_public/garmin_operational_readiness_v1112.py').read_text())

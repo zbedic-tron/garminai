@@ -1,3 +1,22 @@
+# GarminAI Public — KANONSKI DOSIJE v1.1.19 (OFFLINE DELTA PRIPREMLJEN; CLOUD ČEKA RUČNI UPLOAD)
+
+**Datum:** 29.11.2026. **Poslednja potvrđena cloud/MCP verzija: v1.1.18**, po korisnikovom prikazanom Render `/healthz` i `release-gate` odgovoru, i njegovom izveštaju da je 22. MCP alat uspešno pozvan u drugom razgovoru. `STATIC_GATE_PASS`, `0/6`, `production_readiness=BLOCKED`. Novi v1.1.19 nije još deployovan niti direktno MCP potvrđen.
+
+## v1.1.19 — Official Sender Evidence Readiness (schema-only offline preflight)
+
+- Novi `garmin_sender_evidence_readiness_v1119.py` proverava neizmenjivost svih šest kanonskih naziva kapija i očekivanih vrsta dokaza iz v1.1.13/v1.1.14. **Odbija** duplikate, promenu redosleda, novu ili promenjenu vrstu dokaza, samoproglašeno `VERIFIED/APPROVED`, dokument, reference i dodatna polja. Testne vrednosti se nikada ne ispisuju.
+- `POLICY_PREFLIGHT_PASS` znači isključivo *ispravan prazan checklist*, ne zvaničnu verifikaciju. Sve kapije **PENDING, 0/6**; produkcija `BLOCKED`. Novi `review_track` nazivi su interni raspored revizije, ne Garmin partner-spec.
+- Novi read-only GET `/garmin/ingress/evidence-readiness`, bez prijema podataka i bez ulaza preko headera/query parametara; i novi **23. MCP** `get_garmin_sender_evidence_readiness`, samo verifikovan subjekt. Postojeći 22 alata, ASGI `GarminPushLockdown`, v1.1.18 startup gate i sedam POST/503 odbijenih ruta ostaju nepromenjeni.
+- `/healthz` posle stvarnog deploya `1.1.19`; postojeći `/garmin/ingress/release-gate` ostaje statički audit modul verzije `1.1.18`, što nije kontradikcija.
+- Lokalno: **449 Python PASS, 377 Python podtestova PASS, 48 Node/Edge PASS, 63 OAuth/browser PASS**; 25 negativnih sintetičkih kandidata je u sklopu Python PASS. **7 MCP-zavisnih Python integracionih provera čeka GitHub CI**, jer u lokalnom okruženju nema instaliranog paketa `mcp`. Ne računati ih kao PASS.
+- Korisnik *isključivo ručno* uploaduje diff sadržaj i radi commit. Asistent **ne pristupa GitHub nalogu**, ni uz postojeće dozvole. Ostaju 0 €, bez real Garmin push-a, AI sharing-a, auto retry-ja, env/Render/Neon/D1/Cloudflare promena, tajni i stvarnih Garmin podataka.
+
+Više detalja: `public/docs/V1119_EVIDENCE_READINESS_SR.md` i `V1119_START_HERE_SR.md`. Sledeća blokada: `OFFICIAL_GARMIN_SENDER_SPEC_REQUIRED`.
+
+---
+
+## Istorijski dosije do v1.1.18
+
 # GarminAI Public — KANONSKI DOSIJE v1.1.18 (KOMPLETAN KODNI DELTA PRIPREMLJEN, CLOUD NIJE VERIFIKOVAN)
 
 **Datum:** 29.11.2026. **Poslednja potvrđena cloud/MCP verzija: v1.1.17.** Ovaj dosije prati v1.1.18 spremnu za ručni upload tek nakon lokalnog offline sastavljanja iz ručno preuzetog izvornog repozitorijuma. **Ne tvrditi da su GitHub CI, Render ili novi MCP alat već prošli** dok se to ne proveri.

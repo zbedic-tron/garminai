@@ -1,0 +1,171 @@
+{
+  "project": "GarminAI Public",
+  "version": "1.1.19",
+  "release_title": "Official Sender Evidence Readiness — Offline Preflight",
+  "created_date": "2026-11-29",
+  "base_version": "1.1.18",
+  "delivery": "manual GitHub web upload; do not upload ZIP as a single file",
+  "source_basis": "user-provided garminai-main.zip at v1.1.17, reconstructed with confirmed v1.1.18 GitHub-Upload-Ready Delta",
+  "assistant_access_to_github": false,
+  "network_deployment_performed": false,
+  "cloud_mcp_verified": false,
+  "last_confirmed_cloud_version": "1.1.18",
+  "expected_mcp_tools_after_refresh": 23,
+  "expected_http_health_version": "1.1.19",
+  "expected_evidence_readiness_endpoint": "/garmin/ingress/evidence-readiness",
+  "official_partner_sender_spec_verified": false,
+  "production_readiness": "BLOCKED",
+  "sender_evidence_gates_verified": 0,
+  "live_push_enabled": false,
+  "ai_data_sharing_enabled": false,
+  "automatic_retry_enabled": false,
+  "extra_cost_eur": 0,
+  "local_test_results": {
+    "python_passed": 449,
+    "python_deselected_missing_mcp": 7,
+    "python_subtests_passed": 377,
+    "edge_passed": 48,
+    "browser_passed": 63
+  },
+  "delta_file_count_excluding_this_manifest": 23,
+  "files": [
+    {
+      "path": ".github/workflows/v1114-offline-ci.yml",
+      "change": "modified",
+      "bytes": 1653,
+      "sha256": "4d0ceaf8db391c12e2e0d53f773b8e7854c8b2ed8846cc562e4db62d2a415dcc"
+    },
+    {
+      "path": "V1119_LOCAL_VALIDATION_SR.md",
+      "change": "added",
+      "bytes": 1674,
+      "sha256": "ff075b254c42a40bc8b47f285088388d19f23de01bd6fe579b316c8f6b9b559f"
+    },
+    {
+      "path": "V1119_START_HERE_SR.md",
+      "change": "added",
+      "bytes": 2130,
+      "sha256": "14dd646ea37809f723fb72885bf06cfdbcd9ed1c387c82bc621239446a00c3b3"
+    },
+    {
+      "path": "public/docs/PROJECT_CONTINUITY_SR.md",
+      "change": "modified",
+      "bytes": 61037,
+      "sha256": "a09556cb0a7525a60bc08e1772151171817005d7985fe29196785f720005df4e"
+    },
+    {
+      "path": "public/docs/V1119_EVIDENCE_READINESS_SR.md",
+      "change": "added",
+      "bytes": 4733,
+      "sha256": "75a4eff232cfe5f67de4de0d9c9b46d37499212a277c778c6e78aaaf815854df"
+    },
+    {
+      "path": "public/garminai_public/garmin_sender_evidence_readiness_http_v1119.py",
+      "change": "added",
+      "bytes": 1439,
+      "sha256": "8f5168487ab4daaf530c4a318bb284dd1ecdcf5ab46fe4af55440bd9bb070390"
+    },
+    {
+      "path": "public/garminai_public/garmin_sender_evidence_readiness_v1119.py",
+      "change": "added",
+      "bytes": 6116,
+      "sha256": "b8150cc0e95321da070863c4de30aee34d8190350717bc06f0058da3d363f3c2"
+    },
+    {
+      "path": "public/garminai_public/http_server.py",
+      "change": "modified",
+      "bytes": 9035,
+      "sha256": "fc6b37b6fedbcdf38ffc8f876467a86c602e09699a309e04e0fb4296c34d3a97"
+    },
+    {
+      "path": "public/garminai_public/mcp_oauth_demo.py",
+      "change": "modified",
+      "bytes": 12105,
+      "sha256": "eb8aef21b71208fea2fa4b034878b5a9aa27e0de72d03cd3b83ea1bac3d3822b"
+    },
+    {
+      "path": "public/tests/test_auth_staging_v0843.py",
+      "change": "modified",
+      "bytes": 1491,
+      "sha256": "b75e894cca9919db2d90530fcd0fc8ab3c0805ef472b62c3f44c0b63a3caf71f"
+    },
+    {
+      "path": "public/tests/test_garmin_ack_lab_v1115.py",
+      "change": "modified",
+      "bytes": 9083,
+      "sha256": "464c341c88454047a352691e09b7f38ac03b3bb01157bb2a2aca3e96cfbe2d8e"
+    },
+    {
+      "path": "public/tests/test_garmin_edge_lab_v115.py",
+      "change": "modified",
+      "bytes": 3571,
+      "sha256": "c718bd43e06059d3bc2422e96a11860d6b4c93c94744b106aafcf8e430deebf5"
+    },
+    {
+      "path": "public/tests/test_garmin_ingress_threat_model_v1116.py",
+      "change": "modified",
+      "bytes": 12846,
+      "sha256": "d86c75b90e30f435756f488b1e0a89fb5f70da4ad2924c1c79d5cf341bc8e2ee"
+    },
+    {
+      "path": "public/tests/test_garmin_operational_readiness_v1112.py",
+      "change": "modified",
+      "bytes": 11409,
+      "sha256": "35076c192716a1446d8e53321c5580f229f0db15d87ef7e75823da687746cbd8"
+    },
+    {
+      "path": "public/tests/test_garmin_production_lock_v1117.py",
+      "change": "modified",
+      "bytes": 11390,
+      "sha256": "6308b1366ba0aa47cf411ff4f8bd3fa942aa7dfb4909a8bcd9e9d579202648ee"
+    },
+    {
+      "path": "public/tests/test_garmin_release_gate_http_v1118.py",
+      "change": "modified",
+      "bytes": 5003,
+      "sha256": "5b17472b92b57719951bf0a69295981aa58dc0b5139cca9f8146715701d5aa34"
+    },
+    {
+      "path": "public/tests/test_garmin_sender_evidence_readiness_http_v1119.py",
+      "change": "added",
+      "bytes": 5124,
+      "sha256": "b04c3c9ebd648b820a62f06bab14e47857c703d67c7d2300f3a623fec33b3d7a"
+    },
+    {
+      "path": "public/tests/test_garmin_sender_evidence_readiness_v1119.py",
+      "change": "added",
+      "bytes": 8595,
+      "sha256": "7f01eeb678da8c555905a979841272be1963ae2de67d79eeba2483b9dfc77dee"
+    },
+    {
+      "path": "public/tests/test_garmin_sender_evidence_v1114.py",
+      "change": "modified",
+      "bytes": 7926,
+      "sha256": "c32ed814ddddb1bfaed362c787b4eb09bd28a9af064f95d8396419a9453e7859"
+    },
+    {
+      "path": "public/tests/test_garmin_sender_trust_v1113.py",
+      "change": "modified",
+      "bytes": 9423,
+      "sha256": "d7ed0e4be9ff85cef9cca63dd166319f928ea55f2af3e5e95cdeaae8d88ddca1"
+    },
+    {
+      "path": "public/tests/test_mcp_stabilization_v092.py",
+      "change": "modified",
+      "bytes": 10864,
+      "sha256": "f9af7633e9c99f2da0dcf046d54f2d21dcb6c1afc6f3ac84de3b1b0416cd580c"
+    },
+    {
+      "path": "public/tests/test_neon_auth_v083.py",
+      "change": "modified",
+      "bytes": 3353,
+      "sha256": "2db6468a3d80a526a073ae4c8426e97e1d48f90a89a7092c8b4937606b5c8401"
+    },
+    {
+      "path": "public/tests/test_oauth_ui_v086.py",
+      "change": "modified",
+      "bytes": 5730,
+      "sha256": "90df3e15b8df8c749b1fba856cd127560dc9788c88e14422cc68dfb4f6e3ea71"
+    }
+  ]
+}

@@ -216,7 +216,7 @@ class TestProductionLockdown(unittest.TestCase):
         root = Path(__file__).resolve().parents[1] / "garminai_public"
         http = (root / "http_server.py").read_text()
         mcp = (root / "mcp_oauth_demo.py").read_text()
-        self.assertEqual(http.count('"version":"1.1.18"'), 2)
+        self.assertEqual(http.count('"version":"1.1.19"'), 2)
         self.assertIn("Middleware(GarminPushLockdown)", http)
         self.assertIn('Route("/garmin/ingress/production-lock", public_lockdown_status)', http)
         self.assertIn("def get_garmin_production_lockdown(ctx: Context)", mcp)

@@ -184,7 +184,7 @@ class TestOfflineAckLab(unittest.TestCase):
         mcp = (root / "garminai_public/mcp_oauth_demo.py").read_text()
         self.assertIn('Route("/garmin/ingress/ack-lab", public_ack_lab)', server)
         self.assertIn('def get_synthetic_ack_preconditions_lab(ctx: Context)', mcp)
-        self.assertEqual(server.count('"version":"1.1.18"'), 2)
+        self.assertEqual(server.count('"version":"1.1.19"'), 2)
         for n in ("activities", "activity-details", "activity-files", "manually-updated",
                   "moveiq", "deregistrations", "permissions-change"):
             self.assertIn('Route("/garmin/push/' + n + '", garmin_push_disabled', server)
