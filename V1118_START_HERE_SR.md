@@ -1,27 +1,25 @@
-# GarminAI Public v1.1.18 — Offline builder (bez GitHub konektora)
+# GarminAI Public v1.1.18 — ručni GitHub upload (DELTA)
 
-**Poslednja potvrđena verzija: v1.1.17.** Ovaj početni paket sadrži kod, sigurnosne testove i offline builder. **Nije ZIP koji treba direktno uploadovati na GitHub.** Builder prvo mora dobiti lokalni ZIP aktuelnog repozitorijuma da bi bezbedno napravio pune izmenjene fajlove v1.1.18.
+**STATUS: SPREMNO ZA PR / NIJE DEPLOYOVANO.** Poslednja cloud/MCP potvrda: **v1.1.17**. Paket je napravljen isključivo iz korisnički preuzetog `garminai-main.zip`; nije bilo pristupa GitHub nalogu, Renderu, Garminu, Neonu ili Cloudflare-u.
 
-## Najjednostavnije: pošalji mi repo ZIP
+## Najbezbedniji postupak
 
-Na GitHubu, dok si prijavljen, otvori svoj repozitorijum `zbedic-tron/garminai`, izaberi **Code → Download ZIP**, pa taj ZIP dodaj u ovaj ChatGPT razgovor. Ja ću ga obraditi **isključivo lokalno** i pripremiti konačan paket za ručni upload, bez pristupanja GitHub-u.
+1. Raspakuj ovaj ZIP u praznu fasciklu. Ne uploaduj ZIP kao jednu datoteku.
+2. Na GitHub-u ručno kreiraj novu granu **`v1.1.18-release-gate`** polazeći od aktuelnog `main` (ne menjaj direktno `main`).
+3. Na novu granu uploaduj **sve fajlove sa njihovim relativnim putanjama**, npr. `public/garminai_public/http_server.py` mora da zameni upravo taj fajl. Posebno proveri da su direktorijumi `.github/`, `public/garminai_public/`, `public/tests/` i `public/docs/` ostali tačni. Ako pregled promene pokazuje neplanirane duplikate ili dodatne direktorijume, prekini upload.
+4. Otvori Pull Request ka `main` i proveri GitHub Actions **`GarminAI v1.1.18 offline regression`**. Očekuju se svi Python, Edge i OAuth/browser testovi, bez neuspeha. Ako provera padne, nemoj merge ili deployment.
+5. Tek kada CI bude zelen, ručno spoji PR. Render potom proveri na `/healthz` (očekivano `1.1.18`) i `/garmin/ingress/release-gate` (očekivano `STATIC_GATE_PASS`, `production_readiness: BLOCKED`).
+6. U GarminAI MCP uradi **Refresh tools**; očekuje se 22 alata, uključujući read-only `get_garmin_release_security_gate`. Provera mora vratiti `authenticated_mcp=true`, `subject_scoped=true` i `STATIC_GATE_PASS`.
 
-## Alternativa: sam pokreni builder na Windowsu
+## Stvarne lokalne provere ovog paketa
 
-1. Ručno preuzmi `garminai-main.zip` putem **Code → Download ZIP**.
-2. Raspakuj ovaj pripremni paket u posebnu fasciklu, na primer `D:\Downloads\GarminAI-v1.1.18-Builder`.
-3. U toj fascikli otvori PowerShell i pokreni:
+- Na stvarnom korisničkom ZIP-u builder je prošao: `STATIC_GATE_PASS`, generisao **23 fajla uključujući dodatni izveštaj**; izvorni builder bez izveštaja generisao je 22.
+- Python: **436 PASS; 7 DESELECTED; 330 subtests PASS.** Sedam deselectovanih provera u `test_garmin_production_lock_v1117.py` zahtevaju paket `mcp` koji nije instaliran u lokalnom okruženju i nije moguće preuzeti ga zbog ograničenog mrežnog pristupa. Nisu proverene i ne smeju se računati kao PASS. Potpuni GitHub Actions CI mora proći sve.
+- Edge Node: **48 PASS**.
+- OAuth/browser simulacije: **63 PASS** (7 + 8 + 31 + 17).
+- Python syntax compilation: PASS.
+- Ovo nisu realne Garmin aktivnosti niti nezavisna produkciona sender autentifikacija.
 
-   `py -3 .\Build-V1118-UploadReady.py --repo-zip "D:\Downloads\garminai-main.zip"`
+## Stroge granice
 
-4. Ako builder javi `PASS`, dobićeš `GarminAI-Public-v1.1.18-GitHub-Upload-Ready-Delta.zip` u istoj fascikli. **Tek taj generisani ZIP** koristi za ručni GitHub upload. Ako piše `SAFETY STOP`, ne forsiraj izmene nego mi pošalji poruku greške.
-
-Builder ne radi nikakav internet zahtev, ne pristupa GitHub-u, Garminu, Renderu, Neonu ili Cloudflare-u i **ne menja originalni ZIP**. Pre upisa izlaza proverava verziju 1.1.17, postojeći lockdown, svih sedam push ruta i 21 MCP alat. Rezultat sadrži manje od 100 fajlova. Potreban je Python 3 na Windowsu (`py -3`).
-
-## Šta je u paketu
-
-- `public/garminai_public/garmin_release_gate_v1118.py` i njegov test — proveravaju da budući commit nije oslabio push blokade.
-- `public/garminai_public/garmin_release_gate_http_v1118.py` i integracioni test — GET read-only dijagnostika i zaštita privatnog MCP identiteta.
-- Dokumentacija, kanonski dosije za v1.1.18 i offline builder koji povezuje HTTP, 22. MCP alat i sve verzijske regresione provere.
-
-**Nema automatskog GitHub pristupa niti novih troškova.** Garmin produkcioni prijem ostaje `BLOCKED` (šest dokaznih kapija je PENDING); ne uključivati live push niti AI deljenje.
+Garmin produkcioni prijem **BLOCKED**, šest dokaznih kapija **0/6**, stvarni push **isključen**. Nema promena env varijabli, Render konfiguracije, Neon migracija, Cloudflare deploya, AI deljenja, automatskog retry-ja, stvarnih Garmin podataka ili dodatnih troškova (**0 EUR**). Novi ASGI startup gate može zaustaviti aplikaciju ako ne vidi očekivane zaštitne izvore. Zato prvo CI na PR grani.

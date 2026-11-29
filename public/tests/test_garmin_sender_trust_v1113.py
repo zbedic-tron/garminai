@@ -158,7 +158,7 @@ class TestSenderTrust(unittest.TestCase):
         server=(project/'garminai_public/http_server.py').read_text()
         self.assertIn('def get_garmin_sender_trust_audit(ctx: Context)',mcp)
         self.assertIn('Route("/garmin/ingress/sender-trust", public_sender_trust)',server)
-        self.assertIn('"version":"1.1.17"',server)
+        self.assertIn('"version":"1.1.18"',server)
         for name in ('activities','activity-details','activity-files',
                      'manually-updated','moveiq','deregistrations','permissions-change'):
             self.assertIn('Route("/garmin/push/'+name+'", garmin_push_disabled',server)

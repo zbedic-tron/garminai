@@ -258,3 +258,14 @@ def get_garmin_production_lockdown(ctx: Context) -> dict:
     """
     from .garmin_production_lock_v1117 import lockdown_from_context
     return lockdown_from_context(ctx)
+
+
+@staging_mcp.tool()
+def get_garmin_release_security_gate(ctx: Context) -> dict:
+    """READ ONLY v1.1.18 source policy gate for the current local checkout.
+
+    Requires a verified principal. Does not authenticate Garmin sender, read
+    customer activities or access Neon, D1, Garmin, network or external URLs.
+    """
+    from .garmin_release_gate_http_v1118 import release_gate_from_context
+    return release_gate_from_context(ctx)

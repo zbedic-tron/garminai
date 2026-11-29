@@ -228,7 +228,7 @@ class TestSyntheticIngressThreatModel(unittest.TestCase):
         root = Path(__file__).resolve().parents[1] / "garminai_public"
         server = (root / "http_server.py").read_text()
         mcp = (root / "mcp_oauth_demo.py").read_text()
-        self.assertEqual(server.count('"version":"1.1.17"'), 2)
+        self.assertEqual(server.count('"version":"1.1.18"'), 2)
         self.assertIn('Route("/garmin/ingress/threat-model", public_threat_model)', server)
         self.assertIn('def get_synthetic_ingress_threat_model(ctx: Context)', mcp)
         for name in (

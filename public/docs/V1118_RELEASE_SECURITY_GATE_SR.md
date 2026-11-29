@@ -29,7 +29,7 @@ Nakon v1.1.17 aktivne ASGI blokade uvodimo **CI politiku izdavanja**: statički 
 
 Offline builder čita isključivo **ručno dostavljen lokalni ZIP aktuelnog repozitorijuma** i fail-closed proverava njegovu v1.1.17 strukturu. Generiše puni upload ZIP (manje od 100 fajlova), ne prepisuje originalni ZIP i **nikada ne kontaktira GitHub**. Ažurira postojeći GitHub Actions workflow da puni Python, Node/Edge i OAuth/browser testovi rade i na ručnom `push` commitu na `main` (ranije samo PR).
 
-Izolovani skener ima 26 PASS i 1 SKIP bez kompletnog repozitorijuma. Puni GitHub Actions još nije rađen za v1.1.18. Ne tvrditi da su Render i MCP potvrđeni dok ne postoji konkretan odgovor sa tih servisa.
+Na dostavljenom potpunom repozitorijumu lokalno je dobijeno 436 Python PASS, 7 DESELECTED (nedostaje MCP paket), 48 Edge PASS i 63 browser/OAuth PASS. Puni GitHub Actions još nije rađen za v1.1.18. Detalji su u V1118_REAL_SOURCE_VALIDATION_SR.md. Ne tvrditi da su Render i MCP potvrđeni dok ne postoji konkretan odgovor sa tih servisa.
 
 ## Granice
 
