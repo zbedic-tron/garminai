@@ -292,3 +292,16 @@ def get_garmin_cross_layer_safety_audit(ctx: Context) -> dict:
     """
     from .garmin_cross_layer_audit_http_v1120 import cross_layer_audit_from_context
     return cross_layer_audit_from_context(ctx)
+
+
+@staging_mcp.tool()
+def get_garmin_negative_canary_matrix(ctx: Context) -> dict:
+    """READ ONLY v1.1.21 fixed negative-canary matrix for offline safety checks.
+
+    Rejects 36 fictional in-memory guard mutations using the existing
+    cross-layer detector. No Garmin data, real HTTP, Neon, D1, secrets,
+    writes, production authorization, or official sender validation.
+    Requires authenticated and subject-scoped MCP identity.
+    """
+    from .garmin_negative_canary_http_v1121 import negative_canary_from_context
+    return negative_canary_from_context(ctx)

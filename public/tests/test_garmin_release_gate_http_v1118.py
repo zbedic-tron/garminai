@@ -81,7 +81,7 @@ class TestReleaseGateHTTP(unittest.TestCase):
         base = Path(__file__).resolve().parents[1] / "garminai_public"
         http = (base / "http_server.py").read_text(encoding="utf-8")
         mcp = (base / "mcp_oauth_demo.py").read_text(encoding="utf-8")
-        self.assertEqual(http.count('"version":"1.1.20"'), 2)
+        self.assertEqual(http.count('"version":"1.1.21"'), 2)
         self.assertIn('Route("/garmin/ingress/release-gate", public_release_gate_status)', http)
         self.assertIn('def get_garmin_release_security_gate(ctx: Context)', mcp)
         self.assertIn("middleware=[Middleware(GarminPushLockdown)]", http)

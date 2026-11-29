@@ -117,7 +117,7 @@ class CrossLayerPureAudit(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         http = (root / "garminai_public/http_server.py").read_text(encoding="utf-8")
         mcp = (root / "garminai_public/mcp_oauth_demo.py").read_text(encoding="utf-8")
-        self.assertEqual(http.count('"version":"1.1.20"'), 2)
+        self.assertEqual(http.count('"version":"1.1.21"'), 2)
         self.assertIn('Route("/garmin/ingress/cross-layer-audit", public_cross_layer_audit_status)', http)
         self.assertIn('def get_garmin_cross_layer_safety_audit(ctx: Context)', mcp)
         self.assertIn('return cross_layer_audit_from_context(ctx)', mcp)
